@@ -27,8 +27,7 @@
     }
     #train-links a.aboard { cursor: pointer; pointer-events: auto; transform: var(--window); opacity: var(--light); }
     #train-links [role="button"] { cursor: pointer; }
-    #about footer { display: grid; grid-template-columns: max-content max-content; }
-    #project #chat small { grid-area: 3/2; }
+    #project #about footer { gap: 0 1em; }
     #train-links a:not(.aboard) { opacity: 0; }
     #train-links a::after { content: ''; position: absolute; inset: -1cqw; }
     #train-links svg { width: 3cqw; filter: drop-shadow(0 0 .15cqw #74ffc8); }
@@ -82,36 +81,23 @@
       position: absolute; inset: 0; color: #bcffce; pointer-events: none;
       text-shadow: .12em 0 #4afcb455, -.08em 0 #88d3ff44;
     }
-    #project { left: 6%; width: 69%; top: 70%; }
-    #project::before { inset: -60% -18% -75%; }
-    #project article:not([hidden]) {
-      display: grid; grid-template-columns: fit-content(47%) 48%; column-gap: 5%; align-items: start;
-    }
-    #project .path { grid-area: 1/1; min-height: 3.4em; color: #95eeda; }
+    #project { left: 6%; width: 45%; top: 65%; }
+    #project::before { inset: -45% -22% -55% -34%; }
+    #project .path { color: #95eeda; }
     #project h2 {
-      grid-area: 2/1; font-size: 2.65em; line-height: 1.2; margin: .1em 0 0; letter-spacing: -.04em;
+      font-size: 2.5em; line-height: 1.15; margin: .08em 0 .2em; letter-spacing: -.04em;
       color: #ccfff8; text-shadow: 0 .04em #61cebe, 0 0 .3em #24ffdeaa;
     }
     #project h2.decoding { color: transparent; text-shadow: none; }
-    #project p { grid-area: 2/2; align-self: center; }
-    #project footer { grid-area: 3/2; }
-    #project canvas {
-      position: absolute; z-index: -1; pointer-events: none; mix-blend-mode: screen;
-      top: 1.15em; left: -5em; width: 38em; height: 13em;
-    }
-    #project small { grid-area: 4/2; margin-top: .25em; }
-    @container (width < 900px) {
-      #project { font-size: 1.43cqw; width: 78%; top: 64%; }
-    }
+    #project p { max-width: 48ch; min-height: 0; }
+    #project small { margin-top: .25em; }
+    #project p + small { margin-top: .75em; }
     @media (max-width: 809px) and (orientation: portrait) {
       #art { overflow: clip visible; }
-      #project { font-size: min(3vw, 16px); top: calc(100% + 16px); left: 6%; width: 88%; }
+      #project { font-size: min(3.6vw, 16px); top: calc(100% + 16px); width: 88%; }
       #project::before { display: none; }
-      #project article:not([hidden]) { display: block; }
-      #project .path { min-height: 0; }
-      #project h2 { margin: .25em 0 1.25em; }
-      #project canvas { top: -.65em; }
       #project a { min-height: 32px; }
+      #project #about footer { display: grid; grid-template-columns: max-content max-content; }
     }
     @media (prefers-reduced-motion: reduce) and (max-width: 809px) {
       #train-links:has(> a:nth-child(4)):not([hidden]) { padding: 0; }
@@ -2419,53 +2405,6 @@ for (const link of links) {
 }
 
 const project = document.getElementById('project');
-let projectPaint;
-
-function stamp(ctx, bits, x, y, size, light) {
-  ctx.globalAlpha = light;
-  ctx.drawImage(alphabet, (bits & 15)*tile, (bits >> 4)*tile, tile, tile, x, y, size, size);
-}
-
-function rippleTitle(ctx, title) {
-  const echo = paper(1152, 210);
-  const ink = echo.getContext('2d');
-  ink.fillStyle = '#a8fff0';
-  ink.font = 'bold 76px monospace';
-  const width = Math.min(820, ink.measureText(title).width);
-  ink.fillText(title, 150, 122, width);
-  const rand = random(612);
-  for (let i = 0; i < Math.ceil((width+96)*.55); i++) {
-    stamp(ink, Math.floor(rand()*512), 102+rand()*(width+96), 46+rand()*102, 16, rand()*.48);
-  }
-  return time => {
-    for (let y = 0; y < 300; y += 3) {
-      const t = y/300, phase = y*.18+time*1.7;
-      const slip = Math.sin(phase)*Math.cos(phase*.43)*t*79+Math.sin(y*3.7+time)*12;
-      ctx.globalAlpha = (.31+.68*hash(y))*(1-t)**1.15;
-      ctx.drawImage(echo, 0, 133-y*.34, 1152, 1, slip, 188+y, 1152, 2.6);
-    }
-  };
-}
-
-function renderProject(article) {
-  const layer = paper(1152, 528);
-  layer.setAttribute('aria-hidden', 'true');
-  project.prepend(layer);
-  const ctx = layer.getContext('2d');
-  const draw = rippleTitle(ctx, article.querySelector('h2').textContent);
-  let last = -Infinity;
-  projectPaint = {
-    layer,
-    update(now) {
-      if (now-last < 1000/24) return;
-      last = now;
-      ctx.clearRect(0, 0, layer.width, layer.height);
-      draw(now/1000);
-    }
-  };
-  if (reduced.matches) projectPaint.update(0);
-}
-
 const projectLinks = links.filter(link => link.hasAttribute('aria-controls'));
 let selectedProject = null;
 let cancelDecode;
@@ -2516,8 +2455,6 @@ function scramble(article, duration, dissolve = false) {
 
 function closeProject(animate = true) {
   cancelDecode?.();
-  projectPaint?.layer.remove();
-  projectPaint = null;
   if (!selectedProject) return;
   const article = document.getElementById(selectedProject.getAttribute('aria-controls'));
   setExpanded(selectedProject, false);
@@ -2537,7 +2474,6 @@ function openProject(link, keyboard) {
   setExpanded(link, true);
   const article = document.getElementById(link.getAttribute('aria-controls'));
   project.hidden = article.hidden = false;
-  renderProject(article);
   if (!reduced.matches) scramble(article, switching ? 160 : 285);
   if (keyboard) (article.querySelector('a') ?? article).focus();
 }
@@ -2686,7 +2622,6 @@ function movingScope(saved) {
       placeLinks(distance, true);
       moveFog(elapsed);
       terminal.paint(elapsed);
-      projectPaint?.update(now);
       if (stroke.points.length || stroke.tip || stroke.release) {
         paintTrail(display, stroke, performance.now()/1000, source, activeTrail);
       }
