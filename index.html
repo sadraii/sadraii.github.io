@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Night Service | Mostafa Sadraii</title>
-  <meta name="description" content="Mostafa Sadraii’s Android apps, developer tools, hardware and generative art. Explore the portfolio through the windows of Night Service.">
+  <title>Mostafa Sadraii | Android apps and developer tools</title>
+  <meta name="description" content="Explore Mostafa Sadraii’s Android apps, developer tools, hardware and generative art through the windows of a moving train.">
   <style>
     :root { background: #0c0c0d; color: #ececee; color-scheme: dark; }
     body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
@@ -190,7 +190,7 @@
 </head>
 <body>
 <main id="art" aria-keyshortcuts="Escape 0">
-  <div id="view" role="img" aria-label="Night Service. Bracket windows follow a curved platform through the mist. A signal reflects in the rain."></div>
+  <div id="view" role="img" aria-label="Bracket windows follow a curved platform through the mist. A signal reflects in the rain."></div>
   <nav id="train-links" aria-label="Portfolio" hidden>
     <a href="https://sadraii.com/Mostafa_Sadraii_Resume.pdf" aria-controls="about" data-short="@">About</a>
     <a href="https://github.com/sadraii/should-i" aria-controls="should-i" data-short="?">Should I?</a>
@@ -263,7 +263,7 @@
 </main>
 <main id="sheet" hidden>
   <header>
-    <h1>Night Service</h1>
+    <h1>Four studies</h1>
     <span>Mostafa Sadraii</span>
     <a href="#trails" aria-keyshortcuts="T">Pointer studies ↗</a>
   </header>
@@ -274,7 +274,7 @@
     <div>
       <a class="station" href="#scope">
         <svg viewBox="0 0 32 16" fill="currentColor" aria-hidden="true"><path d="M0 16 10 0h5L5 16zm9 0L19 0h5L14 16zm9 0L28 0h4L22 16z"/></svg>
-        Night Service
+        Back to portfolio
       </a>
       <h1>Pointer studies</h1>
     </div>
@@ -2856,6 +2856,8 @@ project.addEventListener('click', event => {
 
 const resume = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state : null;
 
+const portfolioTitle = document.title;
+
 function showStudy(event) {
   const previous = selectedProject;
   closeProject(false);
@@ -2869,7 +2871,7 @@ function showStudy(event) {
   if (art.hidden) view.replaceChildren();
   if (!gallery.hidden) {
     preview ??= trailGallery();
-    document.title = 'Pointer studies | Night Service';
+    document.title = 'Pointer studies | Mostafa Sadraii';
   } else if (!sheet.hidden) {
     editions.forEach((edition, i) => {
       if (!edition.link) {
@@ -2879,7 +2881,7 @@ function showStudy(event) {
       const canvas = frame(edition);
       if (canvas.parentNode !== edition.link) edition.link.prepend(canvas);
     });
-    document.title = 'Night Service | Four studies';
+    document.title = 'Four studies | Mostafa Sadraii';
   } else {
     const edition = selected >= 0 ? editions[2] : editions.find(entry => entry.id === id) ?? editions[2];
     trainLinks.hidden = edition.id !== 'scope' || activeTrail !== defaultTrail;
@@ -2890,7 +2892,8 @@ function showStudy(event) {
       view.replaceChildren(frame(edition));
       placeLinks(0);
     }
-    document.title = `${selected >= 0 ? activeTrail.title : edition.title} | Night Service | Mostafa Sadraii`;
+    document.title = !trainLinks.hidden ? portfolioTitle :
+      `${selected >= 0 ? activeTrail.title : edition.title} | Mostafa Sadraii`;
   }
   const restored = !event && resume && projectLinks.find(link => link.getAttribute('aria-controls') === resume.project);
   if (restored) openProject(restored, false);
