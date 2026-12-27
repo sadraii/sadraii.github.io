@@ -1,524 +1,2940 @@
-<!DOCTYPE HTML>
-<!--
-	Fractal by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-165974728-1"></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-			gtag('config', 'UA-165974728-1');
-		</script>
-		<title>Mostafa Sadraii - Android Software Engineer</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Personal portfolio page for Mostafa Sadraii">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Service | Mostafa Sadraii</title>
+  <meta name="description" content="Mostafa Sadraii’s Android apps, developer tools, hardware and generative art. Explore the portfolio through the windows of Night Service.">
+  <style>
+    :root { background: #0c0c0d; color: #ececee; color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+    body > * { grid-area: 1 / 1; min-width: 0; }
+    canvas, svg { display: block; width: 100%; height: auto; }
+    #art {
+      position: relative; container-type: inline-size; overflow: clip;
+      width: min(100vw, 100vh * 1536 / 791); width: min(100vw, 100svh * 1536 / 791);
+    }
+    #train-links {
+      position: absolute; inset: 0; overflow: clip; pointer-events: none;
+      container-type: inline-size; color: #cbffed;
+      font: 700 16px/24px 'Geist Mono', ui-monospace, monospace;
+    }
+    #train-links a {
+      position: absolute; left: -5cqw; top: -1.8cqw; width: 10cqw; height: 3.6cqw;
+      display: grid; place-items: center; white-space: nowrap; line-height: 1;
+      font-size: var(--label-size, 1.75cqw); text-shadow: 0 0 .35cqw #7cffc7bb;
+      transition: color 200ms cubic-bezier(.22,1,.36,1);
+    }
+    #train-links a.aboard { cursor: pointer; pointer-events: auto; transform: var(--window); opacity: var(--light); }
+    #train-links [role="button"] { cursor: pointer; }
+    #about footer { display: grid; grid-template-columns: max-content max-content; }
+    #project #chat small { grid-area: 3/2; }
+    #train-links a:not(.aboard) { opacity: 0; }
+    #train-links a::after { content: ''; position: absolute; inset: -1cqw; }
+    #train-links svg { width: 3cqw; filter: drop-shadow(0 0 .15cqw #74ffc8); }
+    #train-links a:is(:hover, :focus-visible, [aria-expanded="true"]) { color: #eeffa1; }
+    #train-links a:active { color: white; }
+    @container (width < 800px) {
+      #train-links a[data-short] { font-size: 0; }
+      #train-links a[data-short]::before { content: attr(data-short); font-size: 3.6cqw; }
+      #train-links svg { width: 4.8cqw; }
+      #train-links a::after {
+        inset: 50% auto auto 50%; translate: -50% -50%;
+        width: max(12cqw, 54px); height: max(12cqw, 64px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #train-links a { transition: none; }
+      #train-links:has(> a:nth-child(4)):not([hidden]) {
+        inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; padding: 8px;
+      }
+      #train-links > div { display: none; }
+      #train-links:has(> a:nth-child(4)) a {
+        position: static; transform: none; width: auto; height: auto; padding: 12px;
+        font-size: 16px; opacity: 1; pointer-events: auto; background: #131209;
+      }
+      #train-links:has(> a:nth-child(4)) a::before, #train-links:has(> a:nth-child(4)) a::after { content: none; }
+      #train-links:has(> a:nth-child(4)) svg { width: 24px; }
+    }
+    #project {
+      position: absolute; isolation: isolate; color: #dcfff1;
+      font: 400 1.24cqw/1.4 'Geist Mono', ui-monospace, monospace;
+      text-shadow: 0 1px 3px #00130c, 0 0 5px #000;
+    }
+    #project::before {
+      content: ''; position: absolute; inset: -28% -30% -32%; z-index: -1; pointer-events: none;
+      background: #010706;
+      mask-image: radial-gradient(ellipse, #000e 15%, #000c 45%, #0008 58%, transparent 73%);
+    }
+    #project .path { display: block; letter-spacing: .09em; line-height: 1.4; font-size: .83em; }
+    #project small { display: block; color: #a5c9bf; font-size: .82em; letter-spacing: .035em; }
+    #project p { max-width: 40ch; margin: 0; min-height: 2.8em; }
+    #project footer { display: flex; flex-wrap: wrap; gap: 0 1.4em; margin-top: .4em; }
+    #project a {
+      display: inline-flex; align-items: center; gap: .5em; padding: .4em 0;
+      color: #9fffd2; font-weight: 700; white-space: nowrap;
+    }
+    #project a::before { content: '['; }
+    #project a::after { content: ']'; }
+    #project a:is(:hover, :focus-visible) { color: #eeffa1; }
+    #project .decoding { position: relative; color: transparent; text-shadow: none; }
+    #project .decoding > span {
+      position: absolute; inset: 0; color: #bcffce; pointer-events: none;
+      text-shadow: .12em 0 #4afcb455, -.08em 0 #88d3ff44;
+    }
+    #project { left: 6%; width: 69%; top: 70%; }
+    #project::before { inset: -60% -18% -75%; }
+    #project article:not([hidden]) {
+      display: grid; grid-template-columns: fit-content(47%) 48%; column-gap: 5%; align-items: start;
+    }
+    #project .path { grid-area: 1/1; min-height: 3.4em; color: #95eeda; }
+    #project h2 {
+      grid-area: 2/1; font-size: 2.65em; line-height: 1.2; margin: .1em 0 0; letter-spacing: -.04em;
+      color: #ccfff8; text-shadow: 0 .04em #61cebe, 0 0 .3em #24ffdeaa;
+    }
+    #project h2.decoding { color: transparent; text-shadow: none; }
+    #project p { grid-area: 2/2; align-self: center; }
+    #project footer { grid-area: 3/2; }
+    #project canvas {
+      position: absolute; z-index: -1; pointer-events: none; mix-blend-mode: screen;
+      top: 1.15em; left: -5em; width: 38em; height: 13em;
+    }
+    #project small { grid-area: 4/2; margin-top: .25em; }
+    @container (width < 900px) {
+      #project { font-size: 1.43cqw; width: 78%; top: 64%; }
+    }
+    @media (max-width: 809px) and (orientation: portrait) {
+      #art { overflow: clip visible; }
+      #project { font-size: min(3vw, 16px); top: calc(100% + 16px); left: 6%; width: 88%; }
+      #project::before { display: none; }
+      #project article:not([hidden]) { display: block; }
+      #project .path { min-height: 0; }
+      #project h2 { margin: .25em 0 1.25em; }
+      #project canvas { top: -.65em; }
+      #project a { min-height: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) and (max-width: 809px) {
+      #train-links:has(> a:nth-child(4)):not([hidden]) { padding: 0; }
+      #train-links:has(> a:nth-child(4)) > a { padding: 6px 8px; font-size: 12px; }
+    }
+    #view { position: relative; isolation: isolate; }
+    #view canvas + canvas { position: absolute; top: 0; left: 0; mix-blend-mode: overlay; pointer-events: none; }
+    #view canvas:first-child:not(:only-child) { touch-action: pinch-zoom; }
+    #sheet, #trails { font-family: Geist, system-ui, sans-serif; }
+    #sheet {
+      width: min(calc(100vw - 64px), 1560px);
+      width: min(calc(100vw - 64px), max(840px, calc(194svh - 362px)), 1560px);
+      padding: 24px 0;
+    }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 36px; font-weight: 600; line-height: 40px; letter-spacing: -.055em; }
+    #sheet header span { margin-right: auto; color: #a8a8ad; font-size: 14px; line-height: 20px; }
+    #sheet header a { color: #aef7d9; font-size: 14px; }
+    #sheet nav, #trails nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #e2f3b3; outline-offset: 4px; }
+    a:is(:hover, :focus-visible) { color: #e2f3b3; }
+    a:active { opacity: .75; }
+    .label { display: flex; align-items: center; gap: 12px; height: 40px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -.02em; }
+    .label b { color: #aaabaf; font: 400 12px/16px 'Geist Mono', ui-monospace, monospace; letter-spacing: .02em; }
+    .label svg { width: 16px; height: 16px; margin-left: auto; }
+    #trails { width: min(calc(100vw - 96px), max(960px, calc(216svh - 592px)), 1504px); padding: 24px 0; }
+    #trails header { align-items: end; margin-bottom: 24px; }
+    #trails h1 { margin-top: 8px; }
+    .station { display: inline-flex; align-items: center; gap: 8px; color: #aef7d9; font-weight: 500; font-size: 16px; }
+    .station svg { width: 32px; }
+    .hint { margin: 0; color: #b2b9b7; font-size: 14px; line-height: 24px; text-align: right; }
+    .touch-hint { display: none; }
+    #trails nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    #trails .label { gap: 8px; }
+    #trails .label b { color: #96dabe; }
+    #trails .label svg { color: #96a39f; }
+    #trails a:is(:hover, :focus-visible) .label svg { color: inherit; }
+    #trails canvas { background: #080b0b; }
+    @media (pointer: coarse) {
+      .mouse-hint { display: none; }
+      .touch-hint { display: block; }
+    }
+    .still-hint { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .touch-hint, .mouse-hint { display: none; }
+      .still-hint { display: block; }
+    }
+    @media (max-width: 1150px) {
+      #trails { width: calc(100vw - 64px); }
+      #trails .label { font-size: 14px; }
+    }
+    @media (max-width: 991px) {
+      #trails { max-width: 840px; }
+      #trails nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      #sheet { width: calc(100vw - 32px); padding: 16px 0; }
+      h1 { font-size: 24px; line-height: 32px; }
+      #sheet header span { display: none; }
+      #sheet nav { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      #trails { width: calc(100vw - 32px); padding: 24px 0; }
+      #trails header { display: block; margin-bottom: 16px; }
+      #trails h1 { font-size: 36px; }
+      .hint { margin-top: 8px; text-align: left; }
+      #trails nav { gap: 12px; }
+    }
+    @media (max-width: 500px) {
+      #trails .label svg { display: none; }
+      #trails .label { font-size: 12px; }
+    }
+    @media (max-width: 340px) {
+      #trails nav { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<main id="art" aria-keyshortcuts="Escape 0">
+  <div id="view" role="img" aria-label="Night Service. Bracket windows follow a curved platform through the mist. A signal reflects in the rain."></div>
+  <nav id="train-links" aria-label="Portfolio" hidden>
+    <a href="https://sadraii.com/Mostafa_Sadraii_Resume.pdf" aria-controls="about" data-short="@">About</a>
+    <a href="https://github.com/sadraii/should-i" aria-controls="should-i" data-short="?">Should I?</a>
+    <a href="https://github.com/sadraii/multidex" aria-controls="multidex">Multidex</a>
+    <a href="https://github.com/sadraii/landgrab" aria-controls="landgrab">LandGrab</a>
+    <a role="button" tabindex="0" aria-controls="chat" aria-label="Multi-User Chat" data-short="&gt;_">Chat</a>
+    <a href="https://sadraii.com/images/light_tracker.jpg" aria-controls="light-tracker" aria-label="Light Tracker">Solar</a>
+    <a href="https://github.com/sadraii/prompt-recall" aria-controls="recall" aria-label="Prompt Recall">Recall</a>
+  </nav>
+  <section id="project" aria-label="Project details" hidden>
+    <article id="about" hidden>
+      <span class="path">~/about</span>
+      <h2>Mostafa Sadraii</h2>
+      <p>Building Android apps and developer tools.</p>
+      <footer>
+        <a href="https://sadraii.com/Mostafa_Sadraii_Resume.pdf"><span>Résumé ↗</span></a>
+        <a href="https://github.com/sadraii"><span>GitHub ↗</span></a>
+        <a href="mailto:msadraii@gmail.com"><span>Email ↗</span></a>
+        <a href="https://www.linkedin.com/in/sadraii/"><span>LinkedIn ↗</span></a>
+      </footer>
+    </article>
+    <article id="should-i" hidden>
+      <span class="path">~/android/kotlin</span>
+      <h2>Should I?</h2>
+      <p>Snap a photo, ask a question and let others help you decide.</p>
+      <footer>
+        <a href="https://github.com/sadraii/should-i"><span>GitHub ↗</span></a>
+        <a href="https://sadraii.com/images/should_i.png"><span>Preview ↗</span></a>
+      </footer>
+      <small>CameraX · Firebase · Coroutines</small>
+    </article>
+    <article id="multidex" hidden>
+      <span class="path">~/android/java</span>
+      <h2>Multidex</h2>
+      <p>Log your day on a clock with a different color for each activity.</p>
+      <footer><a href="https://github.com/sadraii/multidex"><span>GitHub ↗</span></a></footer>
+      <small>Custom views · Touch input</small>
+    </article>
+    <article id="landgrab" hidden>
+      <span class="path">~/ios/objective-c</span>
+      <h2>LandGrab!</h2>
+      <p>Up to four players take turns claiming territory on one iPad.</p>
+      <footer><a href="https://github.com/sadraii/landgrab"><span>GitHub ↗</span></a></footer>
+      <small>Objective-C · UIKit</small>
+    </article>
+    <article id="chat" tabindex="-1" hidden>
+      <span class="path">~/systems/c++</span>
+      <h2>Multi-User Chat</h2>
+      <p>Chat in real time across multiple rooms from the command line.</p>
+      <small>Client/server · Multithreaded</small>
+    </article>
+    <article id="light-tracker" hidden>
+      <span class="path">~/hardware/labview</span>
+      <h2>Light Tracker</h2>
+      <p>A motorized solar panel turns to follow the brightest light source.</p>
+      <footer><a href="https://sadraii.com/images/light_tracker.jpg"><span>Hardware ↗</span></a></footer>
+      <small>LabVIEW G</small>
+    </article>
+    <article id="recall" hidden>
+      <span class="path">~/tools/typescript</span>
+      <h2>Prompt Recall</h2>
+      <p>Jump to an earlier prompt in Pi without leaving the chat or losing your draft.</p>
+      <footer>
+        <a href="https://github.com/sadraii/prompt-recall"><span>GitHub ↗</span></a>
+        <a href="https://raw.githubusercontent.com/sadraii/prompt-recall/main/assets/prompt-recall.png"><span>Preview ↗</span></a>
+      </footer>
+      <small>Pi extension · Terminal UI</small>
+    </article>
+  </section>
+</main>
+<main id="sheet" hidden>
+  <header>
+    <h1>Night Service</h1>
+    <span>Mostafa Sadraii</span>
+    <a href="#trails" aria-keyshortcuts="T">Pointer studies ↗</a>
+  </header>
+  <nav aria-label="Compare renderings"></nav>
+</main>
+<main id="trails" hidden>
+  <header>
+    <div>
+      <a class="station" href="#scope">
+        <svg viewBox="0 0 32 16" fill="currentColor" aria-hidden="true"><path d="M0 16 10 0h5L5 16zm9 0L19 0h5L14 16zm9 0L28 0h4L22 16z"/></svg>
+        Night Service
+      </a>
+      <h1>Pointer studies</h1>
+    </div>
+    <p class="hint mouse-hint">Hover to try. Hold still to open an X-ray.<br>Click for full view. Use ← and → to switch, Esc to return.</p>
+    <p class="hint touch-hint">Tap to open. Hold still for an X-ray.</p>
+    <p class="hint still-hint">Still previews. Your device has reduced motion on.</p>
+  </header>
+  <nav aria-label="Try a pointer study"></nav>
+</main>
+<template id="study">
+  <a>
+    <span class="label">
+      <b aria-hidden="true"></b><span></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
+    </span>
+  </a>
+</template>
+<script>
+'use strict';
 
-		<!-- Header -->
-			<header id="header">
-				<div class="content">
-					<h1><a href="#">Mostafa Sadraii</a></h1>
-					<p>Android Software Engineer</p>
-					<ul class="actions">
-						<li><a href="Mostafa_Sadraii_Resume.pdf" class="button primary icon solid fa-download">Resume</a></li>
-						<li><a href="#one" class="button icon solid fa-chevron-down scrolly">Projects</a></li>
-					</ul>
-					<ul class="icons blue">
-						<li><a href="https://www.linkedin.com/in/sadraii/" class="icon brands fa-linkedin"><span class="label">Facebook</span></a></li>
-						<li><a href="https://www.github.com/sadraii/" class="icon brands fa-github"><span class="label">Twitter</span></a></li>
-						<li><a href="mailto:msadraii@gmail.com" class="icon fa-envelope"><span class="label">Instagram</span></a></li>
-					</ul>
-				</div>
-				<div class="image phone"><div class="inner"><img src="images/me_phone.png" alt="" /></div></div>
-			</header>
+const WIDTH = 1536, HEIGHT = 791;
+const clamp = n => Math.min(1, Math.max(0, n));
 
-		<!-- One -->
-			<section id="one" class="wrapper style2 special">
-				<header class="major">
-					<h2>I'm an Android Software Engineer interested in creating interactive<br />
-						and engaging experiences. Attention to detail and user experience are<br />
-						my greatest strengths. I'm currently looking for a role to put my strengths<br />
-						to use and help deliver high-quality Android apps.</h2>
-				</header>
-				<ul class="icons major">
-					<li><a href="https://www.linkedin.com/in/sadraii/"><span class="icon brands fa-linkedin"><span class="label">LinkedIn</span></span></a></li>
-					<li><a href="https://www.github.com/sadraii/"><span class="icon brands fa-github"><span class="label">GitHub</span></span></a></li>
-					<li><a href="mailto:msadraii@gmail.com"><span class="icon fa-envelope"><span class="label">Email</span></span></a></li>
-				</ul>
-			</section>
-
-		<!-- Two -->
-			<section id="two" class="wrapper">
-				<div class="inner alt">
-					<section class="spotlight">
-						<div class="image"><img src="images/should_i.png" alt="" /></div>
-						<div class="content">
-							<h3>Should I</h3>
-							<p>Crowd-sourced photo-sharing and decision-making Android app. Users can take a picture and add a caption, then have friends and others help them make a decision. Published on the Play Store.<br />
-							<br />
-							<a href="https://play.google.com/store/apps/details?id=com.sadraii.shouldi" target="_blank">Google Play Store</a><br />
-							<a href="https://github.com/sadraii/should-i" target="_blank">GitHub</a><br />
-							<ul class="actions">
-								<li>
-									<a href="#" class="button small disabled">Kotlin</a>
-									<a href="#" class="button small disabled">MVVM</a>
-									<a href="#" class="button small disabled">Architecture Components</a>
-									<a href="#" class="button small disabled">Coroutines</a>
-									<a href="#" class="button small disabled">CameraX</a>
-									<a href="#" class="button small disabled">Firebase</a>
-								</li>
-							</ul>
-							</p>
-						</div>
-					</section>
-					<section class="spotlight">
-						<div class="image"><img src="images/java.png" alt="" /></div>
-						<div class="content">
-							<h3>Multidex</h3>
-							<p>Visual time journaling Android app with custom views and touch detection. Users can log their daily activities using a color-coded <a href="http://www.timehackers.io/chronodex-review/" target="_blank">Chronodex</a>.<br />
-							<br />
-							<a href="https://github.com/sadraii/multidex" target="_blank">GitHub</a><br />
-							<ul class="actions">
-								<li>
-									<a href="#" class="button small disabled">Java</a>
-									<a href="#" class="button small disabled">Custom Views</a>
-									<a href="#" class="button small disabled">Custom Animations</a>
-									<a href="#" class="button small disabled">greenDAO</a>
-								</li>
-							</ul>
-							</p>
-						</div>
-					</section>
-					<section class="spotlight">
-						<div class="image"><img src="images/ios.png" alt="" /></div>
-						<div class="content">
-							<h3>LandGrab!</h3>
-							<p>Turn-based iPad game with 4 players fighting each other to take over the entire space on the board.<br />
-							<br />
-							<a href="https://github.com/sadraii/landgrab" target="_blank">GitHub</a><br />
-							<ul class="actions">
-								<li>
-									<a href="#" class="button small disabled">Objective-C</a>
-								</li>
-							</ul>
-							</p>
-						</div>
-					</section>
-					<section class="spotlight">
-						<div class="image"><img src="images/cpp.png" alt="" /></div>
-						<div class="content">
-							<h3>Multi-User Chat</h3>
-							<p>Client-server console application where users can synchronously chat in multiple chat rooms. Uses multithreading and producer-consumer design pattern.<br />
-							<ul class="actions">
-								<li>
-									<a href="#" class="button small disabled">C++</a>
-								</li>
-							</ul>
-							</p>
-						</div>
-					</section>
-					<section class="spotlight">
-						<div class="image"><img src="images/light_tracker.jpg" alt="" /></div>
-						<div class="content">
-							<h3>Computer-Controlled Light Tracker</h3>
-							<p>Motorized light-tracker that autonomously finds and tracks the brightest light source using a solar panel.<br />
-							<br />
-							<a href="https://web.sonoma.edu/engineering/ship/computer_controlled_light_tracker.shtml" target="_blank">Press Release</a><br />
-							<ul class="actions">
-								<li>
-									<a href="#" class="button small disabled">LabVIEW G</a>
-								</li>
-							</ul>
-							</p>
-						</div>
-					</section>
-					<!-- <section class="special">
-						<ul class="icons labeled">
-							<li><span class="icon solid fa-camera-retro"><span class="label">Ipsum lorem accumsan</span></span></li>
-							<li><span class="icon solid fa-sync"><span class="label">Sed vehicula elementum</span></span></li>
-							<li><span class="icon solid fa-cloud"><span class="label">Elit fusce consequat</span></span></li>
-							<li><span class="icon solid fa-code"><span class="label">Lorem nullam tempus</span></span></li>
-							<li><span class="icon solid fa-desktop"><span class="label">Adipiscing amet sapien</span></span></li>
-						</ul>
-					</section> -->
-				</div>
-			</section>
-
-		<!-- Three -->
-			<section id="three" class="wrapper style2 special">
-				<header>
-					<h2>Technologies & Libraries</h2>
-					<p></p>
-					<p><strong>Languages:</strong> Kotlin; Java; JavaScript; C; C++; Objective-C; SQL; CSS; PHP; PowerShell; HTML; Regex</p>
-					<p><strong>Frameworks and Libraries:</strong> Android Jetpack; Material Design; Retrofit; GCP; Firebase; AWS; jQuery</p>
-					<p><strong>Tools and Databases:</strong> Android Studio; Visual Studio; Microsoft SQL Server; PostgreSQL; MySQL; SQLite</p>
-				</header>
-				<!-- <ul class="actions special">
-					<li><a href="#" class="button primary icon solid fa-download">Download</a></li>
-					<li><a href="#" class="button">Learn More</a></li>
-				</ul> -->
-			</section>
-
-		<!-- Four -->
-			<!-- <section id="four" class="wrapper style4 special">
-				<header>
-					<h2>Hobbies</h2>
-					<p><br /><strong>Cooking:</strong> I like to try new recipes and perfect old ones. Mostly dabble in Mediterranean dishes.<br />
-					<br />
-					<strong>Reading:</strong> I read 30-50 books a year, alternating between fiction  non-fiction.<br />There's so much knowledge to be had!<br />
-					<br />
-					<strong>Traveling:</strong> I started traveling after meeting my partner. We visit ew new countries each year<br /> to experience different environments, cultures, and sines.<br />
-					<br />
-					<strong>Fitness:</strong> Daily exercise helps me stay physically fit and mentally agile and happy.</p>
-				</header>
-			</section> -->
-
-		<!-- Five -->
-
-		<!--
-			<section id="five" class="wrapper">
-				<div class="inner">
-
-					<header class="major">
-						<h2>Elements</h2>
-					</header>
-
-					<section>
-						<h4>Text</h4>
-						<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-						This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-						This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-						<hr />
-						<header>
-							<h4>Heading with a Subtitle</h4>
-							<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-						</header>
-						<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-						<header>
-							<h5>Heading with a Subtitle</h5>
-							<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-						</header>
-						<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-						<hr />
-						<h2>Heading Level 2</h2>
-						<h3>Heading Level 3</h3>
-						<h4>Heading Level 4</h4>
-						<h5>Heading Level 5</h5>
-						<h6>Heading Level 6</h6>
-						<hr />
-						<h5>Blockquote</h5>
-						<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-						<h5>Preformatted</h5>
-						<pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-  print 'Iteration ' + i;
-  deck.shuffle();
-  i++;
+function paper(width, height) {
+  const sheet = document.createElement('canvas');
+  sheet.width = width;
+  sheet.height = height;
+  return sheet;
 }
 
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-					</section>
+function random(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
 
-					<section>
-						<h4>Lists</h4>
-						<div class="row">
-							<div class="col-6 col-12-medium">
-								<h5>Unordered</h5>
-								<ul>
-									<li>Dolor pulvinar etiam.</li>
-									<li>Sagittis adipiscing.</li>
-									<li>Felis enim feugiat.</li>
-								</ul>
-								<h5>Alternate</h5>
-								<ul class="alt">
-									<li>Dolor pulvinar etiam.</li>
-									<li>Sagittis adipiscing.</li>
-									<li>Felis enim feugiat.</li>
-								</ul>
-							</div>
-							<div class="col-6 col-12-medium">
-								<h5>Ordered</h5>
-								<ol>
-									<li>Dolor pulvinar etiam.</li>
-									<li>Etiam vel felis viverra.</li>
-									<li>Felis enim feugiat.</li>
-									<li>Dolor pulvinar etiam.</li>
-									<li>Etiam vel felis lorem.</li>
-									<li>Felis enim et feugiat.</li>
-								</ol>
-								<h5>Icons</h5>
-								<ul class="icons">
-									<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-								</ul>
-							</div>
-						</div>
-						<h5>Actions</h5>
-						<div class="row">
-							<div class="col-6 col-12-medium">
-								<ul class="actions">
-									<li><a href="#" class="button primary">Default</a></li>
-									<li><a href="#" class="button">Default</a></li>
-								</ul>
-								<ul class="actions small">
-									<li><a href="#" class="button primary small">Small</a></li>
-									<li><a href="#" class="button small">Small</a></li>
-								</ul>
-								<ul class="actions stacked">
-									<li><a href="#" class="button primary">Default</a></li>
-									<li><a href="#" class="button">Default</a></li>
-								</ul>
-								<ul class="actions stacked">
-									<li><a href="#" class="button primary small">Small</a></li>
-									<li><a href="#" class="button small">Small</a></li>
-								</ul>
-							</div>
-							<div class="col-6 col-12-medium">
-								<ul class="actions stacked">
-									<li><a href="#" class="button primary fit">Default</a></li>
-									<li><a href="#" class="button fit">Default</a></li>
-								</ul>
-								<ul class="actions stacked">
-									<li><a href="#" class="button primary small fit">Small</a></li>
-									<li><a href="#" class="button small fit">Small</a></li>
-								</ul>
-							</div>
-						</div>
-					</section>
+function gradient(ctx, x1, y1, x2, y2, stops) {
+  const g = ctx.createLinearGradient(x1, y1, x2, y2);
+  for (const [t, color] of stops) g.addColorStop(t, color);
+  return g;
+}
 
-					<section>
-						<h4>Table</h4>
-						<h5>Default</h5>
-						<div class="table-wrapper">
-							<table>
-								<thead>
-									<tr>
-										<th>Name</th>
-										<th>Description</th>
-										<th>Price</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>Item One</td>
-										<td>Ante turpis integer aliquet porttitor.</td>
-										<td>29.99</td>
-									</tr>
-									<tr>
-										<td>Item Two</td>
-										<td>Vis ac commodo adipiscing arcu aliquet.</td>
-										<td>19.99</td>
-									</tr>
-									<tr>
-										<td>Item Three</td>
-										<td> Morbi faucibus arcu accumsan lorem.</td>
-										<td>29.99</td>
-									</tr>
-									<tr>
-										<td>Item Four</td>
-										<td>Vitae integer tempus condimentum.</td>
-										<td>19.99</td>
-									</tr>
-									<tr>
-										<td>Item Five</td>
-										<td>Ante turpis integer aliquet porttitor.</td>
-										<td>29.99</td>
-									</tr>
-								</tbody>
-								<tfoot>
-									<tr>
-										<td colspan="2"></td>
-										<td>100.00</td>
-									</tr>
-								</tfoot>
-							</table>
-						</div>
+function wash(ctx, x, y, rx, ry, color, strength, angle = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(rx, ry);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, color);
+  g.addColorStop(1, color + '00');
+  ctx.globalAlpha *= strength;
+  ctx.fillStyle = g;
+  ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
+}
 
-						<h5>Alternate</h5>
-						<div class="table-wrapper">
-							<table class="alt">
-								<thead>
-									<tr>
-										<th>Name</th>
-										<th>Description</th>
-										<th>Price</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>Item One</td>
-										<td>Ante turpis integer aliquet porttitor.</td>
-										<td>29.99</td>
-									</tr>
-									<tr>
-										<td>Item Two</td>
-										<td>Vis ac commodo adipiscing arcu aliquet.</td>
-										<td>19.99</td>
-									</tr>
-									<tr>
-										<td>Item Three</td>
-										<td> Morbi faucibus arcu accumsan lorem.</td>
-										<td>29.99</td>
-									</tr>
-									<tr>
-										<td>Item Four</td>
-										<td>Vitae integer tempus condimentum.</td>
-										<td>19.99</td>
-									</tr>
-									<tr>
-										<td>Item Five</td>
-										<td>Ante turpis integer aliquet porttitor.</td>
-										<td>29.99</td>
-									</tr>
-								</tbody>
-								<tfoot>
-									<tr>
-										<td colspan="2"></td>
-										<td>100.00</td>
-									</tr>
-								</tfoot>
-							</table>
-						</div>
-					</section>
+function line(ctx, d, color, weight, alpha = 1) {
+  const opacity = ctx.globalAlpha;
+  ctx.globalAlpha *= alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = weight;
+  ctx.stroke(typeof d === 'string' ? new Path2D(d) : d);
+  ctx.globalAlpha = opacity;
+}
 
-					<section>
-						<h4>Buttons</h4>
-						<ul class="actions">
-							<li><a href="#" class="button primary">Primary</a></li>
-							<li><a href="#" class="button">Default</a></li>
-						</ul>
-						<ul class="actions">
-							<li><a href="#" class="button large">Large</a></li>
-							<li><a href="#" class="button">Default</a></li>
-							<li><a href="#" class="button small">Small</a></li>
-						</ul>
-						<ul class="actions fit">
-							<li><a href="#" class="button fit">Fit</a></li>
-							<li><a href="#" class="button primary fit">Fit</a></li>
-							<li><a href="#" class="button fit">Fit</a></li>
-						</ul>
-						<ul class="actions fit small">
-							<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-							<li><a href="#" class="button fit small">Fit + Small</a></li>
-							<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-						</ul>
-						<ul class="actions">
-							<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-							<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-						</ul>
-						<ul class="actions">
-							<li><span class="button primary disabled">Disabled</span></li>
-							<li><span class="button disabled">Disabled</span></li>
-						</ul>
-					</section>
+function solid(ctx, d, color, alpha = 1) {
+  const opacity = ctx.globalAlpha;
+  ctx.globalAlpha *= alpha;
+  ctx.fillStyle = color;
+  ctx.fill(typeof d === 'string' ? new Path2D(d) : d);
+  ctx.globalAlpha = opacity;
+}
 
-					<section>
-						<h4>Form</h4>
-						<form method="post" action="#">
-							<div class="row gtr-uniform">
-								<div class="col-6 col-12-xsmall">
-									<input type="text" name="demo-name" id="demo-name" value="" placeholder="Name" />
-								</div>
-								<div class="col-6 col-12-xsmall">
-									<input type="email" name="demo-email" id="demo-email" value="" placeholder="Email" />
-								</div>
-								<div class="col-12">
-									<select name="demo-category" id="demo-category">
-										<option value="">- Category -</option>
-										<option value="1">Manufacturing</option>
-										<option value="1">Shipping</option>
-										<option value="1">Administration</option>
-										<option value="1">Human Resources</option>
-									</select>
-								</div>
-								<div class="col-4 col-12-small">
-									<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-									<label for="demo-priority-low">Low</label>
-								</div>
-								<div class="col-4 col-12-small">
-									<input type="radio" id="demo-priority-normal" name="demo-priority">
-									<label for="demo-priority-normal">Normal</label>
-								</div>
-								<div class="col-4 col-12-small">
-									<input type="radio" id="demo-priority-high" name="demo-priority">
-									<label for="demo-priority-high">High</label>
-								</div>
-								<div class="col-6 col-12-small">
-									<input type="checkbox" id="demo-copy" name="demo-copy">
-									<label for="demo-copy">Email me a copy</label>
-								</div>
-								<div class="col-6 col-12-small">
-									<input type="checkbox" id="demo-human" name="demo-human" checked>
-									<label for="demo-human">Not a robot</label>
-								</div>
-								<div class="col-12">
-									<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-								</div>
-								<div class="col-12">
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</div>
-							</div>
-						</form>
-					</section>
+const comma = new Path2D('M.27.09C1.69-.56 2.59.71 1.98 2.11Q1.3 3.72-.35 4.49Q.76 3.04.77 2.13C-.14 1.97-.44.61.27.09Z');
+const hook = new Path2D('M2.3-.2Q.93.13 1.22 1.75Q1.64 4.1-.31 5.05C2.47 4.84 2.8 3.11 2.52 1.71Q2.39.77 3.48-.07Z');
+const stud = new Path2D('M.03.9Q.23-.1 1.12.03C2.62.02 2.41 2.05.96 2.15Q-.04 2.04.03.9Z');
 
-					<section>
-						<h4>Image</h4>
-						<h5>Fit</h5>
-						<div class="box alt">
-							<div class="row gtr-uniform">
-								<div class="col-12"><span class="image fit"><img src="images/pic04.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-								<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-							</div>
-						</div>
-						<h5>Left &amp; Right</h5>
-						<p><span class="image left"><img src="images/pic05.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-						<p><span class="image right"><img src="images/pic05.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-					</section>
+function mark(ctx, shape, x, y, sx, sy, opacity) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sx, sy);
+  ctx.globalAlpha *= opacity;
+  ctx.fill(shape);
+  ctx.restore();
+}
 
-				</div>
-			</section>
-		-->
+function punctuation(ctx, rand, shape, x, y, end, rise, step, scale, opacity, drop = .04) {
+  for (let u = x; u < end; u += step * (.92 + .16 * rand())) {
+    if (rand() < drop) continue;
+    const v = y + rise * (u - x) / (end - x) + .82 * (rand() - .5);
+    const size = scale * (.86 + .29 * rand());
+    mark(ctx, shape, u, v, size, size * (.91 + .23 * rand()), opacity * (.68 + .32 * rand()));
+  }
+}
 
-		<!-- Footer -->
-			<footer id="footer">
-				<ul class="icons">
-					<li><a href="https://www.linkedin.com/in/sadraii/" class="icon brands fa-linkedin"><span class="label">Facebook</span></a></li>
-					<li><a href="https://www.github.com/sadraii/" class="icon brands fa-github"><span class="label">Twitter</span></a></li>
-					<li><a href="mailto:msadraii@gmail.com" class="icon fa-envelope"><span class="label">Instagram</span></a></li>
-				</ul>
-				<p class="copyright">&copy; 2020 Mostafa Sadraii. Credits: <a href="http://html5up.net">HTML5 UP</a></p>
-			</footer>
+function drawAir(ctx) {
+  ctx.save();
+  const rand = random(1243);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const smooth = t => t * t * (3 - 2 * t);
+  const ramp = (a, b, x) => smooth(clamp((x - a) / (b - a)));
+  const field = Float32Array.from({ length: 128 * 128 }, () => rand() * 2 - 1);
+  function wind(x, y) {
+    const col = Math.floor(x), row = Math.floor(y);
+    const l = col & 127, r = (col + 1) & 127;
+    const a = (row & 127) * 128, b = ((row + 1) & 127) * 128;
+    const t = smooth(x - col);
+    return mix(mix(field[a + l], field[a + r], t), mix(field[b + l], field[b + r], t), smooth(y - row));
+  }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+  // A stream carries a varying radius and intensity along its spine.
+  const haze = paper(768, 280);
+  const air = haze.getContext('2d');
+  const tint = air.createImageData(haze.width, haze.height);
+  const light = new Float32Array(haze.width * haze.height);
+  function stream(...knots) {
+    for (let i = 1; i < knots.length; i++) {
+      const a = knots[i - 1], b = knots[i];
+      const u = knots[i - 2] || a, v = knots[i + 1] || b;
+      const width = b[0] - a[0];
+      const start = width * (b[1] - u[1]) / (b[0] - u[0]);
+      const end = width * (v[1] - a[1]) / (v[0] - a[0]);
+      for (let x = 2 * Math.ceil(a[0] / 2); x < b[0]; x += 2) {
+        const t = (x - a[0]) / width;
+        const s = smooth(t);
+        const y = mix(a[1], b[1], s) + t * (1 - t) * mix(start, -end, t);
+        const radius = mix(a[2], b[2], s), power = mix(a[3], b[3], s);
+        const stop = Math.min(280, (y + radius) / 2);
+        for (let j = Math.max(0, Math.ceil((y - radius) / 2)); j < stop; j++) {
+          const delta = (j * 2 - y) / radius;
+          const falloff = 1 - delta * delta;
+          light[j * 768 + x / 2] += power * falloff * falloff * falloff;
+        }
+      }
+    }
+  }
+  stream([0, 415, 298, 14], [312, 403, 233, 24], [548, 426, 229, 55],
+         [706, 375, 240, 36], [972, 262, 286, 21], [1272, 185, 275, 16], [1536, 149, 232, 11]);
+  stream([0, 307, 81, 7], [102, 350, 68, 5], [202, 385, 85, 6], [318, 413, 82, 26],
+         [441, 413, 78, 16], [512, 440, 89, 25], [562, 452, 87, 58], [697, 420, 76, 0]);
+  stream([368, 352, 77, 0], [484, 373, 107, 4], [573, 403, 124, 14],
+         [652, 344, 137, 29], [772, 333, 78, 7], [839, 251, 105, 12], [959, 249, 101, 0]);
+  stream([434, 433, 45, 0], [562, 447, 83, 39], [642, 397, 80, 35], [728, 371, 56, 27],
+         [774, 346, 58, 36], [832, 352, 49, 23], [932, 282, 73, 30], [975, 280, 63, 34],
+         [1036, 231, 87, 22], [1152, 205, 72, 16], [1246, 210, 87, 38], [1346, 143, 95, 8], [1470, 90, 50, 0]);
+  stream([666, 346, 24, 0], [750, 375, 28, 5], [791, 340, 36, 15], [872, 332, 28, 0]);
+  stream([730, 261, 90, 0], [832, 248, 72, 13], [884, 212, 54, 6], [948, 245, 59, 0]);
+  stream([776, 286, 35, 0], [832, 307, 53, -10], [900, 277, 44, 0]);
+  stream([897, 269, 32, 0], [970, 274, 35, 12], [1048, 234, 44, 10], [1132, 221, 57, 12], [1194, 184, 35, 0]);
+  stream([1012, 95, 91, 0], [1112, 147, 94, 12], [1196, 168, 88, 12], [1302, 153, 84, 19],
+         [1356, 59, 114, 8], [1426, 25, 116, 11], [1514, 0, 80, 0]);
+  stream([1304, 128, 49, 0], [1476, 111, 60, 7], [1536, 72, 68, 9]);
+  stream([647, 424, 18, 0], [880, 369, 47, 11], [1136, 300, 67, 14], [1380, 244, 61, 16], [1536, 199, 49, 8]);
 
-	</body>
+  for (let y = 0, k = 0; y < 280; y++) {
+    const fade = ramp(279, 232, y);
+    for (let x = 0; x < 768; x++, k++) {
+      const eddy = wind(x / 24, y / 19);
+      const ripple = wind(x / 8 + 13, y / 6 + eddy);
+      const grit = wind(x / 2.1, (y + x * 0.32) / 2.1);
+      const drift = Math.min(278, Math.max(0, y + (2.8 * eddy + ripple) * ramp(200, 400, x)));
+      const row = Math.floor(drift) * 768 + x;
+      const level = mix(light[row], light[row + 768], drift % 1);
+      const grain = 2.7 * eddy + 2.35 * ripple + 2.25 * grit + 4.5 * (rand() - 0.5);
+      const grey = 11 + fade * (3 + level + grain * (0.52 + Math.min(level / 42, 1.3)));
+      tint.data[4 * k] = grey - 1;
+      tint.data[4 * k + 1] = grey;
+      tint.data[4 * k + 2] = grey + 1.5 + 0.014 * level;
+      tint.data[4 * k + 3] = 255;
+    }
+  }
+  air.putImageData(tint, 0, 0);
+  ctx.fillStyle = '#0a0b0d';
+  ctx.fillRect(0, 560, 1536, 231);
+  ctx.drawImage(haze, 0, 0, 1536, 560);
+
+  // Small pieces of type. The split hook and the hairline are lit on one side.
+  const point = new Path2D(), comma = new Path2D(), hook = new Path2D(), slit = new Path2D();
+  const curlCap = new Path2D();
+  curlCap.moveTo(-1.7, 0.68);
+  curlCap.bezierCurveTo(-1.23, -1.88, 1.61, -1.5, 2.1, 0.86);
+  curlCap.quadraticCurveTo(0.31, -0.18, -1.7, 0.68);
+  point.ellipse(0, 0, 1.02, 1.17, 0.36, 0, Math.PI * 2);
+  comma.moveTo(-0.42, 0.85);
+  comma.bezierCurveTo(-2.1, -0.95, 0.9, -2.04, 1.13, -0.41);
+  comma.quadraticCurveTo(1.42, 1.16, -1.41, 2.68);
+  comma.quadraticCurveTo(-0.48, 1.45, -0.42, 0.85);
+  hook.moveTo(-1.67, -1.65);
+  hook.bezierCurveTo(2.3, -1.47, 2.61, 2.03, -1.15, 3.38);
+  hook.bezierCurveTo(0.77, 0.96, 0.73, 0.87, -1.67, -1.65);
+  slit.moveTo(-1.35, 1.78);
+  slit.bezierCurveTo(-1.11, -1.13, 0.93, -1.87, 1.24, -1.25);
+  slit.quadraticCurveTo(0.93, 0.76, -1.35, 1.78);
+  ctx.fillStyle = '#fbfcff';
+  function stamp(x, y, size, opacity, type, lean) {
+    ctx.setTransform(size, lean, -lean, size, x, y);
+    ctx.globalAlpha = clamp(opacity);
+    ctx.fill(type);
+  }
+
+  // Each bank has a stepped crest and ragged lower edge. The finer register
+  // interleaves the coarse one selectively, leaving whole lines of air open.
+  function bank(profile, pitch, phase, strength, fine, slant = 0, spine = null) {
+    let segment = 1;
+    for (let i = 0; ; i++) {
+      const x = profile[0][0] + i * pitch;
+      while (segment < profile.length && x >= profile[segment][0]) segment++;
+      if (segment === profile.length) break;
+      const a = profile[segment - 1], b = profile[segment];
+      const t = (x - a[0]) / (b[0] - a[0]);
+      const top = mix(a[1], b[1], t) + 4 * wind(x / 38, phase);
+      const base = mix(a[2], b[2], t) + 8 * wind(x / 26, phase + 3);
+      const glow = strength * mix(a[3], b[3], t);
+      const start = Math.ceil((Math.max(top, -2) - phase) / pitch);
+      for (let j = start; j < (base - phase) / pitch; j++) {
+        const y = phase + j * pitch;
+        const depth = (y - top) / (base - top);
+        const flow = wind(x / 41 + phase, y / 24);
+        const patch = wind((x + y * 0.36) / 16, y / 18);
+        const fold = spine ? ramp(56, 12, Math.abs(x - spine(y))) : 0;
+        const detail = fine + 0.21 * flow + 0.15 * patch + 0.37 * (depth - 0.5) + 0.1 * fold;
+        const crosswind = fold < 0.45 && patch < 0.49;
+        if (((i & 1) && detail < (crosswind ? 0.26 : 0.43)) ||
+            ((j & 1) && detail < (crosswind ? 0.43 : 0.26))) continue;
+        const edge = ramp(1.08, 0.39 + 0.28 * fold, depth);
+        const value = glow * (0.13 + edge * 0.87) * (0.76 + 0.16 * flow + 0.19 * patch + 0.04 * fold);
+        if (value < 0.035 || rand() > 0.97 + 0.08 * patch - 0.18 * depth) continue;
+        const dx = 2.8 * wind(x / 49 + 70, y / 57) + slant * (y - phase);
+        const dy = 1.22 * wind(x / 33, y / 41);
+        const curl = 0.34 * wind(x / 23 + 10, y / 38) + 0.21 * depth + 0.77 * rand() + 0.45 * depth * fold;
+        const type = curl < 0.49 ? point : curl < 0.72 ? slit : curl < 1.03 ? comma : hook;
+        const scale = 0.82 + 0.36 * rand() - 0.13 * (strength < 1) + 0.05 * fold;
+        const alpha = value * (0.4 + rand() * 0.94);
+        const scatter = 1.47 + 1.93 * depth * depth;
+        stamp(x + dx + (rand() - 0.5) * scatter, y + dy + (rand() - 0.5) * scatter, scale, Math.min(0.96, alpha),
+              type === point || rand() > 0.09 ? type : curlCap, 0.65 * (rand() - 0.5));
+      }
+    }
+  }
+  bank([[-6, 204, 361, 0.82], [81, 241, 392, 0.95], [187, 275, 414, 0.67],
+        [281, 308, 427, 0.77], [353, 348, 443, 0.59], [431, 355, 442, 1]], 5.82, 2, 0.69, 0.51, -0.012);
+  bank([[417, 361, 433, 0.49], [477, 342, 455, 0.82], [526, 331, 463, 0.68],
+        [585, 306, 460, 0.9], [622, 287, 440, 0.54], [675, 309, 408, 0.92],
+        [727, 331, 400, 0.76]], 5.9, 4, 0.93, 0.55);
+  bank([[713, 240, 264, 0.68], [749, 211, 303, 0.82], [797, 197, 329, 1],
+        [850, 184, 289, 1], [918, 194, 273, 0.7], [943, 221, 260, 0.5]], 5.83, 1, 1.19, 0.52);
+  bank([[713, 333, 394, 0.55], [785, 314, 391, 0.92], [844, 302, 365, 0.44],
+        [896, 266, 349, 0.91], [941, 222, 337, 1], [1014, 185, 321, 1],
+        [1104, 211, 290, 0.99], [1156, 184, 269, 0.85], [1208, 125, 251, 0.9],
+        [1302, 128, 243, 0.83], [1368, 140, 218, 0.28], [1493, 161, 190, 0.46]], 5.82, 0, 1.16, 0.55);
+  bank([[969, 122, 148, 0.91], [1004, 106, 164, 0.83], [1036, 89, 181, 1],
+        [1102, 55, 213, 1], [1156, 62, 209, 0.78], [1214, 79, 121, 0.5]], 5.86, 10, 1.12, 0.36, -0.034,
+       y => 1088 + 0.006 * (y - 126) ** 2);
+  bank([[1233, 86, 91, 0.21], [1268, 7, 88, 0.73], [1301, 7, 132, 0.9],
+        [1350, 6, 153, 1.04], [1404, -17, 108, 0.92], [1467, -53, 44, 0.69],
+        [1542, -63, 23, 0.45]], 5.89, 9, 1.16, 0.38, -0.05,
+       y => 1300 + 98 * ramp(90, 3, y));
+  bank([[1406, 119, 121, 0.25], [1460, 91, 144, 0.72], [1538, 10, 133, 0.92]], 5.82, 5, 0.95, 0.37);
+  bank([[513, 326, 375, 0.7], [642, 247, 342, 1], [728, 289, 330, 0.5]], 6.2, 3, 0.22, 0.24);
+  bank([[762, 354, 380, 0.74], [1016, 277, 337, 1], [1192, 231, 288, 0.64], [1365, 210, 238, 1]], 5.62, 1, 0.25, 0.43);
+
+  for (let row = 0; row < 3; row++) {
+    for (let x = 651; x < 1538; x += (3.1 + (x - 650) * 0.0031) * (!row && x > 1350 ? 2 : 1)) {
+      const u = (x - 651) / 885;
+      const y = 420 - 207 * u - 31 * u * u + row * (5 + 8 * u);
+      const shine = wind(x / 66, row + 20);
+      if (rand() < 0.17 - 0.17 * shine || shine < -0.68) continue;
+      stamp(x + rand(), y + 1.8 * shine + rand(), 0.59 + (row ? 0.52 : 0.64) * u,
+            (0.35 + 0.59 * rand() + 0.13 * shine) * (row === 0 ? 1 : 0.7),
+            rand() > 0.74 ? comma : point, 0.1);
+    }
+  }
+  ctx.restore();
+  return { light, wind, stride: haze.width };
+}
+
+function drawWater(ctx) {
+  const rand = random(1243);
+  const jitter = n => (rand() * 2 - 1) * n;
+  const silver = '#f5f5f8';
+  ctx.save();
+  const ground = ctx.createLinearGradient(0, 458, 0, 541);
+  ground.addColorStop(0, '#0d0d0f00');
+  ground.addColorStop(.42, '#0e0e1199');
+  ground.addColorStop(1, '#0c0c0e');
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, 458, 1536, 333);
+
+  function pool(x, y, width, height, opacity, tint = '#b6b6c1') {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(width, height);
+    const light = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    light.addColorStop(0, tint);
+    light.addColorStop(.5, tint + '53');
+    light.addColorStop(1, tint + '00');
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = light;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+  }
+
+  pool(575, 515, 364, 76, .3);
+  pool(526, 487, 180, 44, .26);
+  pool(887, 547, 489, 89, .06);
+  pool(1266, 615, 345, 112, .035);
+
+  function bead(x, y, size, opacity, tail = 0) {
+    ctx.globalAlpha = clamp(opacity);
+    ctx.beginPath();
+    ctx.ellipse(x, y, size, size * (.84 + rand() * .36), 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (tail) {
+      ctx.beginPath();
+      ctx.moveTo(x - size, y);
+      ctx.quadraticCurveTo(x + size, y + size, x - tail * .56, y + tail);
+      ctx.quadraticCurveTo(x + size, y + tail * .62, x + size, y);
+      ctx.fill();
+    }
+  }
+
+  ctx.fillStyle = silver;
+  for (let x = 575; x < 1536; x += 5 + (x - 575) / 125) {
+    const d = x - 575;
+    const y = 482 + d * (.088 + .000126 * d);
+    bead(x, y + jitter(1.2), .6 + d / 1800, .13 + rand() * .24);
+  }
+  for (let y = 785, step = 40; y > 499; y -= step, step *= .878) {
+    const d = y - 500;
+    const x = 610 + d * (3.34 - .00308 * d) - 38 * clamp(1 - d / 40);
+    const span = Math.min(72 + d * .655, 612 + d * 5.45 - x);
+    const pitch = 5.6 + 5.6 * clamp((y - 616) / 37);
+    const size = .7 + d / 355;
+    for (let u = 0; u < span; u += pitch) {
+      const envelope = clamp(.25 + Math.min(u, span - u) / (span * .28));
+      const a = envelope * (.74 + rand() * .34) * clamp(.34 + d / 64);
+      const px = x + u + jitter(.74);
+      const py = y + jitter(.53) + .85 * Math.sin(u / 40 + y);
+      if (rand() > .056) bead(px, py - 3 * size, size, a * .89, u < pitch * 2.5 ? 3 : 0);
+      if (u > pitch * (1.6 + rand() * 2)) {
+        bead(px, py + 3 * size, size * 1.1, a, (u < pitch * 4 ? 4 : 1.4) * size);
+      }
+      if (rand() < .38) bead(px, py - 9 * size, size * .88, a * .24);
+    }
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(0, 564);
+  ctx.quadraticCurveTo(260, 506, 462, 461);
+  ctx.lineTo(529, 460);
+  ctx.quadraticCurveTo(506, 482, 551, 496);
+  ctx.bezierCurveTo(698, 550, 834, 582, 941, 635);
+  ctx.quadraticCurveTo(1094, 710, 1250, 796);
+  ctx.lineTo(0, 796);
+  ctx.clip();
+  pool(697, 576, 434, 129, .113);
+  pool(913, 667, 342, 154, .107);
+  pool(310, 607, 178, 196, .073);
+  pool(699, 689, 97, 211, .131);
+  pool(921, 711, 134, 119, .116);
+  pool(541, 625, 292, 174, .051);
+  pool(485, 661, 100, 103, .49, '#070709');
+  pool(493, 531, 20, 72, .087, '#e6efb7');
+  pool(324, 599, 44, 90, .266);
+  pool(322, 720, 26, 152, .104);
+  pool(559, 544, 42, 67, .134);
+  pool(698, 702, 42, 184, .189);
+  pool(918, 712, 51, 98, .208);
+
+  for (let i = 0; i < 5700; i++) {
+    const x = rand() * 1190, y = 477 + rand() * 317;
+    const shine = clamp(1 - Math.abs(y - 445 - x * .24) / 184);
+    const length = 1.5 + 65 * rand() ** 4;
+    const dark = rand() < .51;
+    ctx.fillStyle = dark ? '#030307' : '#9f9da4';
+    ctx.globalAlpha = (.014 + rand() * .092) * (.33 + shine) * (dark ? 2.7 : 1);
+    ctx.fillRect(x, y, length, .28 + rand() * 1.66);
+  }
+
+  function course(x, y, span, opacity, pitch = 5.45) {
+    for (let u = 0; u < span; u += pitch) {
+      const fade = clamp(Math.min(u, span - u) / (span * .32));
+      if (rand() < .13) continue;
+      bead(x + u + jitter(.42), y + jitter(.61) + Math.sin(u * .07), .6 + rand() * .65,
+        opacity * fade * (.32 + rand() * .79), rand() < .29 ? 2.6 : 0);
+    }
+  }
+  ctx.fillStyle = silver;
+  for (let y = 476; y < 791; y += 5.83) {
+    for (let x = 22 + rand() * 148; x < 1220; x += 100 + rand() * 143) {
+      const wash = clamp(1 - Math.abs(452 + .254 * x - y) / 148);
+      course(x, y, 53 + rand() * 128, (.04 + rand() * .28) * (.35 + wash));
+    }
+  }
+  course(190, 630, 112, .71);
+  course(203, 666, 126, .46, 10.84);
+  course(342, 701, 126, .56);
+  course(338, 720, 168, .43, 10.84);
+  course(508, 701, 186, .7);
+  course(539, 733, 155, .54);
+  for (let y = 737; y < 794; y += 12.5) course(345 + (y - 720) * 1.36, y, 157, .32, 11.3);
+  for (let y = 649; y < 797; y += 6.05) {
+    if (rand() > .32) course(590 + rand() * 67, y, 142 + jitter(44), .49 + rand() * .62);
+    if (rand() > .24) course(789 + rand() * 80, y + 5, 199 + jitter(57), .32 + rand() * .59);
+  }
+
+  function curl(x, y, scale, light) {
+    const w = .99 + light * light * 1.08;
+    const h = scale * (.86 + light * .18);
+    const neck = jitter(.63), tip = x - w * (.64 + rand() * 1.07);
+    ctx.globalAlpha = Math.min(.98, light * (.78 + rand() * .58));
+    ctx.beginPath();
+    ctx.moveTo(tip, y + h);
+    ctx.quadraticCurveTo(x + w * .91, y - h * (1.19 + neck), x + w, y + h * 2.18);
+    ctx.quadraticCurveTo(x + w - .37, y + h * (4.13 + neck), x - .64 * w, y + h * 2.82);
+    ctx.closePath();
+    ctx.fill();
+    if (rand() < .2 * (1 - light)) return;
+    y += (3.86 + neck) * h;
+    ctx.globalAlpha = Math.min(.97, light * (.71 + rand() * .66));
+    ctx.beginPath();
+    ctx.moveTo(x - w * .75, y);
+    ctx.bezierCurveTo(x + w * 1.74, y - h * .4, x + w * (1.17 + neck), y + h * 3.04, x - w * 1.51, y + h * 5.22);
+    ctx.quadraticCurveTo(x + w * .5, y + h * 1.53, x - w * .75, y);
+    ctx.fill();
+  }
+
+  function ribbon(x, start, peak, end, count, power, drift = 0) {
+    const half = (count - 1) * .5;
+    const reach = half + (count === 1 ? 1 : 2);
+    const spacing = 5.46 + jitter(.18);
+    for (let y = 461; y < Math.min(end, 791);) {
+      const depth = .65 + .35 * clamp((y - 460) / 55);
+      const v = y;
+      y += depth * 11.78;
+      if (v < start) continue;
+      const fade = v < peak ? clamp((v - start + 9) / (peak - start)) : clamp((end - v) / (end - peak));
+      const sheen = power * Math.sqrt(fade) * (.73 + rand() * .54);
+      const center = x + drift * (v - start) / (end - start) + jitter(1.03) + 1.06 * Math.sin(x + v * .064);
+      if (count >= 4 && sheen > .82) {
+        const bloom = clamp((sheen - .82) * 1.3);
+        pool(center, v + 5, 35, 12, bloom * .36, silver);
+        if (bloom > .5) {
+          ctx.globalAlpha = bloom * .38;
+          ctx.beginPath();
+          ctx.ellipse(center + jitter(1), v + 1.6, spacing * half, 1.45, 0, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+        course(center - 48, v + 6, 96, .42 + bloom * .52, spacing);
+      }
+      for (let k = -reach; k <= reach; k++) {
+        const edge = Math.max(0, Math.abs(k + jitter(.62)) - half);
+        const light = sheen * (1 + jitter(.27)) / (1 + edge ** 3 * (count >= 4 ? .91 : 2.1));
+        if (light < .095 || rand() > light * 3 + .31) continue;
+        curl(center + k * spacing + jitter(.81), v + jitter(.71), depth, Math.min(light, 1.24));
+      }
+    }
+  }
+  ribbon(24, 583, 603, 713, 1, .75);
+  ribbon(60, 561, 636, 787, 1, .97);
+  ribbon(92, 548, 567, 691, 1, .29);
+  ribbon(118, 622, 686, 895, 2, 1.12, -5);
+  ribbon(151, 622, 704, 857, 1, .31);
+  ribbon(181, 622, 736, 910, 3, 1.18, 3);
+  for (const x of [210, 228, 245]) ribbon(x, 516, 556, 635, 1, .66);
+  ribbon(264, 526, 611, 808, 3, 1.08, -4);
+  ribbon(304, 559, 583, 693, 1, .92);
+  ribbon(324, 523, 622, 930, 4, 1.3, -3);
+  ribbon(367, 494, 560, 717, 2, 1.13);
+  ribbon(395, 494, 514, 622, 1, .93);
+  ribbon(417, 487, 528, 673, 1, .83);
+  for (const x of [428, 440, 461, 480, 506, 527, 586]) ribbon(x, 460, 494, 581, 1, .6);
+  ctx.fillStyle = '#ecf6b0';
+  ribbon(492, 476, 518, 581, 2, 1.28);
+  ribbon(491, 552, 563, 720, 1, 1.02);
+  ctx.fillStyle = silver;
+  pool(560, 564, 42, 102, .2);
+  ribbon(559, 483, 548, 749, 3, 1.22, 2);
+  ribbon(621, 505, 572, 727, 3, 1.16);
+  ribbon(627, 686, 732, 808, 1, .71);
+  ribbon(663, 532, 581, 679, 2, .85);
+  ribbon(699, 521, 665, 946, 4, 1.35, 3);
+  ribbon(732, 550, 612, 726, 1, .66);
+  ribbon(805, 573, 627, 789, 3, .93, 3);
+  ribbon(832, 591, 628, 698, 1, .73);
+  ribbon(856, 602, 622, 738, 2, .84);
+  ribbon(913, 614, 716, 862, 5, 1.38, 8);
+  ribbon(1009, 656, 727, 814, 2, .82);
+  ribbon(1050, 686, 741, 833, 2, .78);
+  ribbon(1129, 729, 759, 803, 3, .51);
+  ctx.beginPath();
+  ctx.restore();
+}
+
+function drawCanopy(ctx) {
+  const rand = random(82371);
+  const underside = gradient(ctx, 0, 0, 55, 396, [
+    [0, '#0a0a0b'], [.39, '#0b0b0b'], [.58, '#0a0a0bd6'], [.8, '#0a0a0b92'], [1, '#0a0a0b00']
+  ]);
+  solid(ctx, 'M0 0H966L916 56 879 63 848 105 815 117 784 157 744 174 716 202 689 210 650 257 620 268 572 308 542 326 499 360 465 377Q422 391 363 352L253 295 148 266 0 216Z', underside);
+  solid(ctx, 'M0 107L79 143 85 161Q113 174 120 230H185Q224 175 261 160L400 113 172 116 80 100ZM185 237L270 199 663 171 613 208 361 253 334 249 290 311 245 256Z', '#09090a', .43);
+  const tin = gradient(ctx, 22, 20, 950, 171, [
+    [0, '#a5a5a6'], [.18, '#a7a7a9'], [.33, '#c3c4c6'], [.43, '#a4a5a7'], [.55, '#b2b3b5'], [.88, '#87888a'], [1, '#616265']
+  ]);
+  const beams = new Path2D('M180 43.5H410M422 43.5H546M558 43.5H663M674 43.5H777M787 43.5H866');
+  line(ctx, beams, tin, 7.2);
+  line(ctx, 'M181 40H410M422 40H546M558 40H663M674 40H777M787 40H865M179 46.6H409M422 46.6H545M558 46.6H663', '#e0e1e2', .7, .68);
+  wash(ctx, 334, 43, 101, 12, '#e0e1e2', .14);
+  wash(ctx, 527, 43, 100, 10, '#e2e2e0', .08);
+
+  // Successive slash triplets narrow in both axes as the canopy recedes.
+  const slashes = [
+    [109, 0, 35, 69.5, 119.5, 9.9, 1], [433, 64, 23.3, 36, 56.5, 5.6, 1],
+    [910, 0, 22, 33.7, 48.5, 4.45, .91], [848, 64, 14, 33.5, 44, 3.2, .68],
+    [764, 126, 13.4, 22, 29, 2.8, .88], [707, 170, 11, 23.4, 30, 2.4, .81],
+    [654, 216, 9.7, 15, 19, 2.1, .7], [617, 243, 8, 13, 16.5, 1.9, .61],
+    [582, 270, 7, 12, 15, 1.6, .54], [552, 291, 6.7, 10, 13, 1.5, .53],
+    [526, 311, 6.2, 10, 12.4, 1.35, .49], [502, 334, 5.1, 7.5, 9.6, 1.2, .43]
+  ];
+  for (const [left, y, spacing, dx, dy, w, alpha] of slashes) {
+    for (let i = 0; i < 3; ++i) {
+      const x = left + i * spacing;
+      const shape = new Path2D(`M${x} ${y}h${w}l${-dx} ${dy}h${-w}Z`);
+      solid(ctx, shape, tin, alpha * (.86 + rand() * .12));
+      line(ctx, shape, '#e5e5e6', .87, alpha * .72);
+    }
+  }
+  line(ctx, 'M47 0 10 60M65 0 29 60M85 0 49 60M24 69Q8 84 6 116M22 68 19 119M36 66 33 84', '#545557', 2.8, .12);
+  const trusses = [
+    [4.6, 1, 'M257 172.6 318.5 152.1M322.6 150.9 383.3 131.5'],
+    [3.1, .91, 'M353 255.8 409 240.8M415.5 239.3 459 228.7M477 222.5 540.7 217.2M547.4 216.6 609 211.8M615 211 669 206.7'],
+    [1.8, .69, 'M402 286.8 461 280M466 279.4 530 273M535 273 563 270.5M568 269.8 591 267.8M598 266.7 603 266.2'],
+    [1.41, .58, 'M428 314 486 307M491 306 517 303.3M521 303 540 300.8M546 299 551 297M402 341.5 460 333.5M464 332.5 500 327.9'],
+    [1.13, .4, 'M408 361.4 427 358.1M431 357.4 459.4 353.2M464.5 352.8 484 349.9M488 349.6 501 347.5']
+  ];
+  for (const [weight, alpha, d] of trusses) line(ctx, d, tin, weight, alpha);
+  line(ctx, 'M258 174.7 319 154.3M324 153 382 133.9M478 223.9 540 218.7M548 217.8 607 213.1M346 250 351 251', '#ececec', .64, .72);
+  solid(ctx, 'M383 127q5-2 3 6l-2 1zM392 125q5 2 0 9l-.2-4zM468 222q-6 6 2 10l1-1q-4-5 0-8zM677 201q6 7-3 10l2-4zM686 201q5 3-2 7z', '#b9babc');
+
+  ctx.fillStyle = '#d7d7d6';
+  for (const row of [
+    [comma,160,80,282,0,11.7,1.18,.55], [comma,282,80,339,0,11.4,1.1,.23],
+    [comma,158,114,342,0,11.5,1.1,.1], [stud,479,102,781,0,11.2,1.17,.68],
+    [comma,469,114,809,0,11,1.15,.97], [stud,730,86,780,0,10.2,.81,.47], [stud,729,93,778,0,10.2,.88,.56],
+    [stud,369,172,567,0,11.3,1.08,.77], [comma,369,184,656,0,10.8,1.21,.88],
+    [stud,505,150,548,0,11.5,1.28,.92], [comma,505,161,547,0,11.4,1.26,.91],
+    [stud,617,150,693,0,11.2,1.12,.81], [comma,616,161,733,0,11.1,1.19,.77],
+    [stud,229,208,341,0,10.6,1.05,.77], [comma,218,219,344,0,10.9,1,.68],
+    [stud,472,255,631,-10,9.8,.91,.7], [stud,548,244,634,-5.5,9.9,.9,.63],
+    [stud,397,307,546,-9,8.3,.75,.61], [stud,417,320,536,-10,7.6,.8,.42], [stud,433,346,511,-10,6.5,.7,.44]
+  ]) punctuation(ctx, rand, ...row);
+
+  const rims = [
+    [[179,194],[186,183],[196,178],[206,171],[215,165],[227,156],[239,150],[252,142],[264,137],[277,132],[290,128],[302,125],[315,122],[327,121],[340,118],[354,116],[368,113],[380,107]],
+    [[314,272],[321,263],[331,255],[339,247],[347,242],[358,239],[369,237],[380,233],[391,233],[401,231],[411,229],[421,228],[431,226],[442,224],[453,223]],
+    [[376,326],[382,321],[388,315],[396,310],[404,307],[412,305],[421,304],[430,303],[438,302],[446,301],[455,300]]
+  ];
+  rims.forEach((lip, index) => {
+    const s = [2.21, 1.61, 1.02][index];
+    for (const [x, y] of lip) {
+      const light = (1 - .17 * index) * (.75 + .25 * rand());
+      mark(ctx, hook, x, y, s * .91, s * (1 + .22 * rand()), light);
+      if (rand() < .72) mark(ctx, hook, x + 2, y - 6 * s, s * .71, s * .78, light * (x > 229 && x < 320 ? .82 : .28));
+    }
+  });
+}
+
+function drawFence(ctx) {
+  const seams = [0,23,60,91,113,148,178,212,245,273,292,309,326,341,354,366,378,389,400,411,421,430,438,446,453,460,466,472];
+  const rails = [x => 454 + x * .004, x => 484 - .094*x + .000096*x*x,
+                 x => 550 - .265*x + .000201*x*x, x => 562 - .297*x + .00022*x*x];
+  const distance = x => .1 + .9 * Math.pow(1 - x / 489, 1.47);
+  const collar = new Path2D('M-3-8Q4-5 3.7.3T-2 9Q5 6 5 .2T-3-8Z');
+  const metal = gradient(ctx, 0, 0, 479, 0, [[0,'#c7c7c9'],[.41,'#b9b9bb'],[.76,'#8a8b8c'],[1,'#969597b3']]);
+  ctx.save();
+  for (let i = 1; i < seams.length; i++) {
+    const x = seams[i], u = seams[i-1], scale = distance(x);
+    ctx.globalAlpha = 1 - .68 * (x / 475) ** 3;
+    const bars = x < 325 && x - u > 27 ? 2 : 1;
+    for (let j = 0; j < bars; j++) {
+      const s = u + j * (x-u) / bars;
+      const path = `M${s} ${rails[1](s)+8*scale}V${rails[2](s)-8*scale}`;
+      line(ctx, path, '#09090a', 4.4*scale+1);
+      line(ctx, path, metal, 1.41*scale+.38, .54);
+    }
+    rails.forEach((rail, row) => {
+      const left = u + (u ? 6.4 * distance(u) : 0), right = x - 3.5*scale;
+      const path = `M${left} ${rail(left)}L${right} ${rail(right)}`;
+      line(ctx, path, '#09090a', 7*scale+1.2);
+      line(ctx, path, metal, (row === 0 ? 3.3 : 2.85)*scale+.61);
+      if (i % 3 !== 1 || row === 1) {
+        ctx.save();
+        ctx.translate(x, rail(x));
+        ctx.scale(scale, scale*(row === 0 ? 1.22 : 1.06));
+        line(ctx,'M-2-8Q6.2-.5-2 8','#070707',6.5);
+        solid(ctx, collar, '#838484');
+        line(ctx,'M-2.7-8Q1-7.6 2.6-2C3.7 3 1 7-2 8','#c6c6c7',2.08);
+        ctx.restore();
+      }
+    });
+  }
+  ctx.restore();
+}
+
+function drawPillars(ctx) {
+  const models = [[410.6,334,.178,.247,.74],[387.3,304,.224,.31,.83],
+                  [353.6,256,.339,.41,.93],[290.6,161,.535,.609,.97],[151,0,1,1,1]];
+  const shade = new Path2D('M109 242H190L185 275 180 295V570Q182 598 194 611V623H108V611Q121 586 121 570V295L109 257Z');
+  const crown = new Path2D('M20 124L73 150Q108 168 124 207L129 242H108Q108 195 74 166L20 132ZM140 142H155L159 242H139ZM171 243Q176 194 225 172L259 164 262 175Q207 195 192 243Z');
+  const flutes = [[124.1,3.92,'#a2a2a2'],[149.45,3.3,'#ebebeb'],[173.9,5.04,'#fafafa']];
+  const panels = [[305,321],[324,342],[344,356],[358,371],[373,401],[404,455],[460,517],[522,568]];
+  for (const [x, y, sx, sy, light] of models) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sx, sy);
+    ctx.translate(-151, 0);
+    ctx.globalAlpha = light;
+    solid(ctx, crown, '#09090a');
+    solid(ctx, shade, gradient(ctx,110,0,190,0,[[0,'#101011'],[.23,'#0b0b0b'],[.54,'#09090a'],[1,'#0e0e0f']]));
+    const polished = gradient(ctx, 125, 182, 185, 235, [[0,'#848485'],[.6,'#bcbcbf'],[.85,'#939395'],[1,'#f6f6f7']]);
+    solid(ctx,'M22 127l3-2 43 41-3 4ZM66 147l3-1 9 8-3 3ZM79 158l3-2 14 13-4 4ZM76 169l6 5-6 5Z', '#7e7e7f');
+    solid(ctx,'M93 174l4-2Q123 206 119 238l-6 1Q116 205 93 174ZM145 149q1-7 8-3l-4 2v10l4 6q-8 1-8-4ZM146 171h4v64l3 3h-10l3-3ZM181 238C186 214 203 194 235 182L235 187Q196 204 188 239ZM241 170l5-2q0 10 5 14l-4 4q-7-7-6-16Z', polished);
+    line(ctx,'M147 175 147 229M183 237Q193 204 218 193M117 237Q119 207 104 186','#eeeeef',.92,.62);
+    line(ctx,'M85 152q4 3 3 6m9 0q4 3 2 6m6 4q5 3 3 6m5 5q4 3 2 7m4 5q4 3 2 7m4 5q3 3 1 9m47 21q0-6 3-10m1-5q1-5 5-10m5-6q0-4 4-9','#939396',1.58,.61);
+    solid(ctx, 'M118 245Q109 245 111 253Q112 259 118 259Q113 251 118 245ZM183 245Q192 245 190 258L188 260 185 258Q188 249 183 245ZM115 266L120 264Q125 277 128 295H123Q121 278 115 266ZM182 264L188 266Q183 279 180 295H173Q176 277 182 264Z', polished);
+    solid(ctx, 'M121 250H178V254H121Z', '#9a999b');
+    line(ctx, 'M121 249.6H178M118 267Q124 285 124 294M186 267Q181 282 179 294', '#eae9ea', .95, .6);
+    solid(ctx, 'M150.3 273H152.6L153 295H149.8Z',gradient(ctx,0,273,0,295,[[0,'#161616'],[1,'#bababb']]));
+    for (let j = 0; j < flutes.length; j++) {
+      const [u,w,col] = flutes[j];
+      const metal = gradient(ctx,u,0,u+w,0,[[0,'#555557'],[.38,j ? '#aeaeaf' : col],[.81,col],[1,j === 0 ? '#585859' : col]]);
+      for (let i = 0; i < panels.length; i++) {
+        const [a,b] = panels[i];
+        const strength = i < 2 && j !== 1 ? (i === 0 ? .51 : .68) : .98;
+        solid(ctx,`M${u} ${a}h${w}v${b-a+.35}l${-w} -.52Z`,metal,strength);
+      }
+    }
+    solid(ctx, 'M123 575H128Q125 593 120 604H115ZM174 575H180L187 604H181ZM113 609L119 611 116 616 116 620H110L110 612ZM184 609L193 610 194 621 188 620Q188 613 184 609Z', polished);
+    solid(ctx,'M149.5 575H153V600H150Z',gradient(ctx,0,575,0,600,[[0,'#c0c0c0'],[1,'#101010']]));
+    line(ctx,'M119 614.4H182','#99999a',3.65);
+    line(ctx,'M120 612.8H181M114 610H119M184 609 193 611','#d9d9da',.8,.75);
+    ctx.restore();
+  }
+}
+
+function drawCarriages(ctx) {
+  drawBody(ctx);
+  drawPanels(ctx);
+}
+
+function drawBody(ctx) {
+  const skin = gradient(ctx, 614, 0, 1490, 0, [
+    [0,'#10101100'],[.1,'#16161752'],[.22,'#141416ab'],[.48,'#0f0f10eb'],[1,'#0b0b0cff']
+  ]);
+  solid(ctx, 'M610 448C778 413 1087 355 1536 208V650C1257 564 953 516 610 473Z', skin);
+  const band = gradient(ctx, 671, 0, 1410, 0, [[0,'#a5a4a600'],[.38,'#5c5d5f18'],[1,'#443f431c']]);
+  solid(ctx,'M611 450Q1029 362 1536 233V206Q1011 364 611 449ZM665 450Q1067 373 1536 310V338Q1095 396 665 450ZM638 471Q1131 523 1536 604V626Q1095 513 638 471Z',band);
+  solid(ctx,'M675 465Q1172 482 1536 494V527Q1101 488 675 468ZM650 476Q1189 537 1536 620V649Q1175 538 650 476Z','#09090a',.3);
+}
+
+function drawPanels(ctx, firstWindow = 0) {
+  const rand = random(2181);
+  // Each side of a parenthesis has a different reflection. Only a thin section of its bend catches white light.
+  const cap = new Path2D('M13-1C6 4.5 2 14.4 1.45 25.8Q1 33.7 4.55 38.3C.4 36.1-1.53 30-1.11 24C-.36 12.8 4.56 2.8 13-1Z');
+  const casing = new Path2D('M11-2C3.6 9 1.08 24.4 1.27 39C1.7 55.4 5 70.4 13 80C4 76-1.3 58-1.59 39C-2.1 22 2.4 6 11-2Z');
+  const skirt = new Path2D('M7-1Q1.45 3.8 .86 12C.95 17 4.3 21 7.85 24Q.56 22-1 13C-1.8 6.36 1.17 1.7 7-1Z');
+  const chrome = [[0,'#29292a00'],[.15,'#959699'],[.31,'#e9e9e9'],[.48,'#eeeeee'],[.65,'#b6b6b8'],[.83,'#6a6a6c'],[1,'#35353624']];
+  function run(shape, height, x, y, count, gap, dx, slope, sx, sy, light, spread = .12) {
+    const start = x;
+    for (let n = 0; n < count; n++) {
+      const t = n / Math.max(1, count-1);
+      ctx.save();
+      ctx.translate(x, y + slope * (x-start) + .48 * (rand()-.5));
+      ctx.scale(sx * (1 + t * spread) * (.9 + .18 * rand()), sy * (1 + t * spread));
+      ctx.globalAlpha = Math.min(1,light * (.84 + .27 * rand()));
+      solid(ctx, shape, gradient(ctx,0,0,0,height,chrome));
+      if (shape === cap) line(ctx,'M11 1.3C1.9 8-.7 25 .9 30','#f0f0ef',.65,.93);
+      if (shape === casing) line(ctx,'M3.7 9Q-2 31 .92 49Q2.6 63 8.1 74','#ebebed',.51,.65);
+      if (shape === skirt) line(ctx,'M4 1.6Q-.7 6.7.35 14','#e7e8e8',.85,.83);
+      ctx.restore();
+      x += gap + n * dx;
+    }
+  }
+  const roofBands = [
+    [1406,255,8,16.1,.89,-.199,.99,1.1,.98,.31], [1237,297,7,11.4,.42,-.247,.74,.64,.94,.33],
+    [1066,344,5,8.3,.37,-.234,.47,.43,.75], [934,378,5,6.1,.35,-.24,.33,.32,.62],
+    [854,398,5,5.5,.19,-.209,.27,.24,.46], [781,414,4,5,.14,-.18,.2,.18,.43],
+    [1410,305,7,18.7,.61,-.13,.8,.61,.33], [1229,329,5,13,.38,-.17,.85,.78,.86,.23],
+    [1007,373,19,6.71,.157,-.177,.5,.45,.93,.39], [869,401,12,6.1,.09,-.17,.39,.32,.72],
+    [820,411,7,5.16,.04,-.168,.29,.24,.64], [750,425,6,4.49,.14,-.18,.23,.18,.54],
+    [694,435,7,3.57,.09,-.12,.19,.15,.36]
+  ];
+  for (const row of roofBands) run(cap,38,...row);
+  const windowFrames = [
+    [1234,369,4,11.86,1,-.177,.71,.93,.8], [1051,393,4,10.44,.32,-.163,.67,.65,.91],
+    [949,407,3,7.4,.21,-.16,.5,.47,.78], [846,418,4,6.1,.28,-.16,.45,.37,.66],
+    [781,428,4,4.8,.21,-.16,.37,.26,.79], [734.8,432.7,4,3.28,.04,-.14,.28,.22,.69],
+    [693.8,437,4,2.68,.15,-.13,.22,.16,.56], [661,442,4,2.23,.1,-.21,.19,.12,.46]
+  ];
+  for (const row of windowFrames) run(casing,80,...row);
+  run(casing,80,1506,341,2,23.4,0,-.205,-1.01,1.17,.8);
+  for (const [x,y,s] of [[1232,368,.92],[1049,392,.69],[947,410,.45],[862,418,.38]]) {
+    run(casing,80,x,y,1,0,0,0,-s,s,.45);
+  }
+  const lowerBands = [
+    [1403,459,8,17.6,.8,-.039,.89,1.05,.97,.39], [1230,457,5,14.62,.19,-.049,.78,.89,.84],
+    [1154,459,6,11.4,.53,-.026,.78,.77,.96], [1007,456,10,8.35,.22,.018,.58,.62,.84],
+    [952,453,4,5.96,.15,.026,.42,.53,.78], [865,453,4,5.4,.12,.029,.41,.42,.63],
+    [827,454,7,5.1,.1,-.02,.4,.34,.58], [767,455,5,4.1,.17,-.04,.31,.31,.55],
+    [725,455,5,3.5,.09,-.05,.25,.24,.45]
+  ];
+  for (const row of lowerBands) {
+    run(skirt,24,...row);
+    const [x,y,n,gap,dx] = row;
+    if (x < 750 || x === 827) continue;
+    const delta = 9.3 + (x-744) * .039;
+    run(skirt,24,x,y+delta,n,gap,dx,.052,row[6]*1.09,row[7]*1.24,row[8]*.83,.28);
+    if (x >= 864 && x !== 1154) {
+      run(skirt,24,x+1,y+delta*2.11,n,gap,dx,.113,row[6]*.87,row[7]*1.23,row[8]*.35,.22);
+    }
+  }
+  ctx.fillStyle = '#ededed';
+  const nailRows = [
+    [1079,318,1537,-137,10,1.13,.69], [1122,320,1537,-122,7.2,.96,.8], [1304,283,1478,-58,8.1,1.21,.68],
+    [1103,337,1224,-28,7.4,.91,.76], [1035,348,1195,-38,6.9,.84,.61], [966,368,1100,-28,6.54,.78,.61],
+    [906,384,1006,-26,6.1,.7,.61], [815,401,924,-24,5.24,.67,.53], [722,424,843,-26,4.4,.62,.53],
+    [1289,465,1395,1.4,10.23,1.43,.98], [1289,503,1397,7,10.35,1.47,.92], [1297,532,1401,13,10.51,1.23,.77],
+    [1098,463,1153,1.9,6.73,1.07,.87], [1098,487,1151,4.1,7.46,1.08,.84], [1097,508,1213,9,7.6,1.27,.84],
+    [976,461,1005,1.1,6.3,.92,.83], [975,476,1008,1.8,6.2,.87,.78], [963,491,1093,15.5,6.92,.78,.73],
+    [883,460,946,1,5.8,.86,.75], [883,472,946,4,5.5,.84,.69], [885,481,950,4.8,5.6,.79,.59],
+    [784,457,826,.7,4.9,.78,.68], [783,468,860,3.2,4.87,.64,.55], [779,474,867,5.4,4.8,.61,.57],
+    [675,460,781,-.6,4.41,.59,.54], [676,466,783,3.6,4.46,.58,.53], [683,471,781,5,4.39,.52,.51]
+  ];
+  for (const row of nailRows) punctuation(ctx,rand,stud,...row);
+  const commaRows = [
+    [1294,309,1404,-23,10.87,1.02,.98], [1295,331,1410,-19,10.5,1.1,.89], [1291,339,1421,-18,10.35,1.29,.96],
+    [1156,354,1222,-14,8,1.09,.79], [1160,363,1221,-12,8,.84,.77], [962,378,1004,-10,6.5,.84,.65],
+    [906,391,941,-8,5.9,.7,.68], [880,390,950,-15,5.7,.73,.51], [742,428,783,-8,4.5,.65,.57],
+    [916,503,1098,29,7.73,.78,.58], [1094,513,1219,12.7,7.5,.95,.81], [1140,547,1323,34,9.23,.76,.53],
+    [1304,578,1538,44,11.3,1.08,.82], [1324,556,1506,26,11.2,1.1,.84], [1369,566,1482,15,10.4,1.06,.92],
+    [1024,516,1210,27,8.3,.71,.42], [943,521,1121,31,8.4,.77,.53], [677,476,780,7.4,4.53,.54,.51]
+  ];
+  for (const row of commaRows) punctuation(ctx,rand,comma,...row);
+  for (let i = 0; i < 12; ++i) {
+    const s = .15 + i * .019;
+    run(cap,38,1394 + 11.8*i,241 - i*3.81,1,0,0,0,s,s*.76,.75);
+  }
+  const moreDistant = [[711,441,20,4,.6],[778,480,39,5,.77],[876,493,51,6,.76],[1035,551,34,9,.87],[1220,595,25,10,1.2]];
+  for (const [x, y, count, step, size] of moreDistant) {
+    punctuation(ctx,rand,stud,x,y,x+count*step,count*step*(y > 520 ? .225 : .11),step,size,.38,.17);
+  }
+  drawWindows(ctx, firstWindow);
+}
+
+// The light and the HTML links share the same window corners.
+const windowCorners = [
+    [647,443,655,441,446,445,450,445,.81,.28], [670,440,686,437,445,444,448,447,.8,.54],
+    [704,436,725,433,442,441,445,444,.98,.69], [747,432,775,428,440,439,443.4,442,1.39,.78],
+    [799,426,840,421.7,438.7,437.6,442.4,441,1.89,.87], [888,416.7,942,411.5,434.8,433.7,439.4,437.5,2.57,.95],
+    [970,409,1038,402,432.6,430,437.2,434.9,3.05,.98], [1103,395,1215,383.3,424.8,420.6,432.7,428.5,4.22,1],
+    [1304.5,373.3,1473.2,356.1,414.05,406.93,424.3,418.4,5.92,1]
+];
+
+function drawWindows(ctx, firstWindow) {
+  for (const [x,top,right,rise,y,end,bottom,heel,w,alpha] of windowCorners) {
+    if (x < firstWindow) continue;
+    ctx.save();
+    const x0 = x + w*2.78, x1 = right - w*3.4, cy = (y+end)/2;
+    const rims = new Path2D(`M${x+w*1.96} ${top+.22*w}l${-w*1.53} ${w*.16}V${bottom-w*.36}h${w*1.5}M${right-w*2.22} ${rise+.69*w}l${1.74*w} ${-.19*w}V${heel-w*.52}h${-1.76*w}`);
+    const sill = new Path2D(`M${x0} ${y}L${x1} ${end}`);
+    ctx.globalAlpha = alpha;
+    wash(ctx, (x+right)/2,cy-w*2.1,(right-x)*.92,w*12+8,'#d0d2d8',.2,-.06);
+    wash(ctx, (x+right)/2,cy+.2*w,(right-x)*.82,6*w+5,'#d6d7dd',.13,-.06);
+    ctx.shadowColor = '#dbdeeb';
+    ctx.shadowBlur = w*3.4;
+    line(ctx,rims,'#f8f8f9',.91*w);
+    line(ctx,sill,'#f8f8f9',1.02*w);
+    ctx.shadowBlur = .58*w;
+    ctx.shadowColor = '#fff9';
+    line(ctx,rims,'#fdfdfd',w*.87);
+    line(ctx,sill,'#f9f9fa',w*.94);
+    ctx.restore();
+  }
+}
+
+function drawTrack(ctx) {
+  const rand = random(3437);
+  const tube = new Path2D('M586 470Q548 473 545 480C542 491 582 496 656 509C781 531 941 550 1092 587C1279 632 1390 670 1544 728');
+  ctx.save();
+  ctx.shadowColor = '#e8e9f4';
+  ctx.shadowBlur = 21;
+  line(ctx,tube,'#e5e6ee',9,.063);
+  ctx.shadowBlur = 10;
+  line(ctx,tube,'#f2f3fb',4.5,.091);
+  ctx.restore();
+
+  function ordinate(points, x) {
+    const i = points.findIndex(pt => pt[0] > x);
+    if (i === -1) return points.at(-1)[1];
+    const [x0, y0] = points[i-1], [x1, y1] = points[i];
+    return y0 + (y1-y0) * (x-x0) / (x1-x0);
+  }
+  const mainCurve = [[548,484.6],[558,488.7],[572,492.6],[595,497.5],[629,504.5],[674,512.4],[740,523.6],[802,533.5],[880,546.2],[949,558.5],[1003,569.1],[1061,580.4],[1122,594.5],[1189,611],[1260,630.5],[1337,654.4],[1381,668.5],[1427,684],[1477,702],[1558,732]];
+  const starts = [548,555,561,567,573,579,585,590,602,614,625,636,647,659,670,681,693,704,714,725,736,746,757,768,777,787,798,808,818,831,841,852,862,874,890,911,937,965,991,1020,1048,1077,1108,1139,1173,1207,1243,1280,1318,1361,1405,1453,1505,1556];
+  const ties = new Path2D();
+  for (let i=0; i<starts.length-1; i++) {
+    const x = starts[i], t = (x-548)/990;
+    const depth = 1.58 + 4.53*t + .37*rand(), s = depth*.69;
+    const u = starts[i+1] - 1.4 - 3.75*t;
+    const y = ordinate(mainCurve,x), v = ordinate(mainCurve,u);
+    ties.moveTo(x+s,y-depth*.52);
+    ties.lineTo(u+s,v-depth*.52);
+    ties.lineTo(u,v+depth*.55);
+    ties.lineTo(x,y+depth*.55);
+    ties.closePath();
+  }
+  ctx.save();
+  ctx.shadowBlur = 9;
+  ctx.shadowColor = '#e5e6efa6';
+  solid(ctx,ties,'#fafafa');
+  ctx.restore();
+  const tip = gradient(ctx,544,479,612,470,[[0,'#f8f8f9'],[.42,'#f7f7f8ea'],[1,'#f9f9fa00']]);
+  line(ctx,'M614 469.7L600 470M598 470.3L584 471.2M582.8 471.4L571.3 472.7M569.9 473Q545 475.7 545 480Q544.3 483.6 551 486',tip,1.79);
+  line(ctx,'M545 473.2C510 478 516.1 487.2 546.5 500.2','#e6e6e8',1.34,.95);
+
+  const seam = [[542,498],[574,509],[622,524],[679,543],[744,563],[807,585],[870,609],[932,634],[990,661],[1044,688],[1102,716],[1151,743],[1198,769],[1257,801]];
+  for (let side=0; side<2; ++side) {
+    const scales = new Path2D();
+    for (let x=544+side*3; x < 1245;) {
+      const t = (x-542)/710, d = 7.8 + 5.9*t + 6.2*t*t, len = d*(.73 + rand()*.15);
+      const y = ordinate(seam,x) - 1.3 + (side-.5)*(4.2+t*5.9) + (rand()-.48)*1.56;
+      const fall = len*(side ? .29+.19*t : .17-.14*t);
+      const w = 1.52+1.86*t;
+      scales.moveTo(x,y);
+      scales.quadraticCurveTo(x + .36*len, y-.26*w, x+len, y+fall);
+      scales.lineTo(x+len+.15*w,y+fall+w);
+      scales.quadraticCurveTo(x+.28*len,y+w,x+.6,y+w*.81);
+      scales.closePath();
+      x += d * (.91+.24*rand());
+    }
+    solid(ctx,scales,side ? '#dfdfdf' : '#f4f4f5',side ? .94 : .97);
+  }
+}
+
+function drawSignal(ctx) {
+  wash(ctx,492.6,404.6,23,21,'#484a43',.66);
+  wash(ctx,492.6,404.6,27,25,'#c8d898',.14);
+  solid(ctx,'M490.7 413.7H494.6L495 471.7L497.5 475.7V479H487.5V475L490.3 471.9Z','#141414',.91);
+  line(ctx,'M492.5 415.7V424M492.4 427.3V437.2M492.4 440.6V450M492.5 453.7V461.8M492.5 464V470.6M490.4 473.2H494.6M489.2 476.4H495.7','#dfdfdd',1.32);
+  ctx.save();
+  ctx.shadowColor = '#ddef9aaf';
+  ctx.shadowBlur = 5;
+  line(ctx,'M485.4 393.9C479.1 398.1 479.1 407.7 485.6 412.1M499.1 393.7C505.6 398.4 505.2 407.6 499.3 412.5','#eaf3c4',1.64);
+  solid(ctx,'M496.7 404.7A4.05 3.8 0 1 1 488.6 404.7A4.05 3.8 0 1 1 496.7 404.7Z','#effac9');
+  ctx.restore();
+}
+
+function drawBend(ctx) {
+  // The train and fence disappear into the same pool of light.
+  wash(ctx, 443, 449, 152, 73, '#c2c3c9', .21);
+  wash(ctx, 549, 488, 162, 36, '#c7c6ce', .16);
+  wash(ctx, 649, 465, 215, 82, '#c3c3c7', .18, -.06);
+  wash(ctx, 875, 455, 347, 79, '#bebfc4', .058, -.01);
+  wash(ctx, 642, 541, 214, 54, '#a6a6b2', .059, .22);
+  wash(ctx, 971, 564, 352, 45, '#bfbfc5', .061, .201);
+}
+
+function drawSilver(train = drawCarriages) {
+  const canvas = paper(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
+  const air = drawAir(ctx);
+  for (const paint of [drawWater, drawCanopy, drawFence, drawPillars, train, drawBend, drawTrack, drawSignal]) {
+    ctx.save();
+    paint(ctx);
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.filter = 'blur(.78px)';
+  ctx.globalAlpha = .48;
+  ctx.drawImage(canvas, 0, 0);
+  ctx.restore();
+
+  // The same emulsion crosses the cut between the soft banks of mist and the hard metal.
+  const rand = random(499);
+  const light = ctx.getImageData(0, 0, WIDTH, HEIGHT);
+  const p = light.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const density = Math.min(1, p[i + 1] / 77);
+    const noise = (rand() + rand() - 1) * (2.6 + 7.2 * density);
+    p[i] += noise;
+    p[i + 1] += noise;
+    p[i + 2] += noise;
+  }
+  ctx.putImageData(light, 0, 0);
+  return { canvas, air };
+}
+
+function drawType(ctx, scene) {
+  const { width, height } = scene;
+  const pixels = scene.getContext('2d').getImageData(0, 0, width, height).data;
+  const layer = paper(width, height);
+  const type = layer.getContext('2d');
+  const rand = random(1243);
+  const pick = alphabet => alphabet[Math.floor(rand() * alphabet.length)];
+  const metrics = new Map();
+  type.font = 'bold 20px monospace';
+
+  function stamp(char, x, y, w, h, angle = 0, shear = 0) {
+    let box = metrics.get(char);
+    if (!box) {
+      const m = type.measureText(char);
+      const l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
+      const a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
+      box = { x: (l - r) / 2, y: (a - d) / 2, w: l + r, h: a + d };
+      metrics.set(char, box);
+    }
+    const sx = w / box.w, sy = h / box.h;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    type.setTransform(c * sx, s * sx, (shear * c - s) * sy, (c + shear * s) * sy, x, y);
+    type.fillText(char, box.x, box.y);
+  }
+
+  for (let top = 0; top < height; top += 8) {
+    const rows = Math.min(height - top, 8);
+    const ripple = 1.8 * Math.sin(top * 1.7);
+    for (let left = 0; left < width; left += 8) {
+      // Squared light gives the thin rails a vote even in the bright mist.
+      let peak = 0, tint = 0, sum = 0, power = 0;
+      let x = 0, y = 0, xx = 0, xy = 0, yy = 0;
+      for (let j = 0; j < rows; j++) {
+        let p = ((top + j) * width + left) * 4 + 1;
+        const dy = top + j >= 2 && top + j < height - 2 ? 8 * width : 0;
+        for (let i = 0; i < 8; i++, p += 4) {
+          const green = pixels[p];
+          const v = Math.max(0, green - 12);
+          const w = v * v;
+          peak = Math.max(peak, v);
+          tint = Math.max(tint, green - pixels[p + 1]);
+          sum += v;
+          power += w;
+          x += w * i;
+          y += w * j;
+          const dx = left + i >= 2 && left + i < width - 2 ? 8 : 0;
+          const gx = pixels[p + dx] - pixels[p - dx];
+          const gy = pixels[p + dy] - pixels[p - dy];
+          xx += gx * gx;
+          xy += gx * gy;
+          yy += gy * gy;
+        }
+      }
+      if (peak < 8) continue;
+      const cx = left + x / power + 0.5, cy = top + y / power + 0.5;
+      const mean = sum / (8 * rows);
+      const lamp = Math.abs(left + 4 - 492) <= 8 && top === 400;
+      const reflection = left === 488 && tint > 9 && top >= 480;
+      const signal = lamp || reflection;
+      const light = clamp((mean + 0.43 * (peak - mean)) * (0.86 + rand() * 0.26) / 136);
+      type.globalAlpha = lamp ? 1 : light;
+      type.fillStyle = signal ? '#caff43' : light > 0.87 ? '#ecf8ff' :
+        light > 0.56 ? '#b3c8ff' : rand() < 0.3 ? '#c4adff' : '#939fef';
+
+      if (lamp) {
+        const center = left === 488;
+        stamp(center ? '*' : left < 488 ? '(' : ')', left + 4, 404, center ? 9 : 5, center ? 9 : 14);
+      } else if (left === 488 && top > 400 && top < 472) {
+        type.globalAlpha = 0.55;
+        stamp(top % 24 === 0 ? ':' : '|', 492, top + 4, 1.4, 6);
+      } else if (Math.hypot(xx - yy, 2 * xy) > 0.57 * (xx + yy + 12000)) {
+        // The dominant gradient normal keeps adjacent stamps on the same slope.
+        const angle = 0.5 * Math.atan2(-2 * xy, yy - xx);
+        const tilt = Math.abs(angle);
+        const length = 5.8 + 2.2 * light;
+        if (tilt < 0.46) {
+          const double = peak > 165;
+          stamp(double ? '=' : '_', cx, cy, length, (double ? 3.8 : 1.7) * (0.5 + light), angle);
+        } else if (tilt > 1.16) {
+          const glyph = pick('||||![]');
+          stamp(glyph, cx, cy, glyph === '|' ? 1.35 + 1.8 * light : 4.4, length, angle - Math.sign(angle) * Math.PI / 2);
+        } else {
+          const size = length * 0.94;
+          stamp(angle > 0 ? '\\\\' : '/', cx, cy, size, size, angle - Math.sign(angle) * Math.PI / 4);
+        }
+      } else {
+        const wet = cy > 485;
+        const ramp = light < 0.22 ? '.,;:`' : light < 0.45 ? ':!+?~' :
+          wet ? '>>}~<=' : light < 0.72 ? 'x+<>*' : 'x*#%+';
+        const glyph = pick(ramp);
+        const size = 3.9 + 2.9 * light;
+        const w = '.,;:`!'.includes(glyph) ? 2.2 : size * (wet ? 1.26 : 0.96);
+        const h = '.,`'.includes(glyph) ? 2.7 : size * (wet ? 0.66 : 1);
+        const drift = Math.sin(left / 66 + top / 31);
+        const tx = left + 4 + (wet ? ripple : 0.85 * drift);
+        const ty = top + 4 + (wet ? 0 : 0.8 * drift);
+        stamp(glyph, tx, ty, w, h, wet ? 0 : -0.11, wet ? 0.17 * ripple : -0.33 + 0.16 * drift);
+      }
+    }
+  }
+
+  ctx.save();
+  ctx.fillStyle = '#040511';
+  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.filter = 'blur(9px)';
+  ctx.globalAlpha = 1;
+  ctx.drawImage(layer, 0, 0);
+  ctx.filter = 'blur(1.5px)';
+  ctx.globalAlpha = 0.7;
+  ctx.drawImage(layer, 0, 0);
+  ctx.filter = 'none';
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = 1;
+  ctx.drawImage(layer, 0, 0);
+  ctx.restore();
+}
+
+function segments(bits, bar) {
+  if (bits & 1) bar(0, 0, 4, 1);
+  if (bits & 2) bar(4, 0, 1, 3);
+  if (bits & 4) bar(0, 1, 1, 3);
+  if (bits & 8) bar(1, 3, 4, 1);
+  if (bits & 16) bar(4, 4, 1, 3);
+  if (bits & 32) bar(0, 4, 1, 3);
+  if (bits & 64) bar(1, 6, 3, 1);
+  if (bits & 128) bar(2, 2, 1, 3);
+  if (bits & 256) bar(0, 5, 6, 1);
+}
+
+// Row, height, centre, horizontal reach, deflection and time of lost sync.
+const slips = [
+  [101, 13, 216, 265, -11, 5.1], [193, 23, 1080, 310, 21, 1.2],
+  [294, 22, 1370, 270, -31, 8.8], [352, 12, 229, 246, 10, 12.7],
+  [456, 21, 1278, 403, 23, 3.4], [587, 28, 333, 386, -28, 10.9],
+  [704, 14, 710, 300, 13, 6.6]
+];
+
+// Keep the receiver's actual character positions, including its barrel distortion.
+const sceneGeometry = new WeakMap();
+
+function drawScope(ctx, scene, train, terminal) {
+  const { width: w, height: h } = scene;
+  const glyphs = [];
+  sceneGeometry.set(ctx.canvas, { glyphs, left: 0, top: 0, scale: 1 });
+  const rand = random(6137);
+  const charge = scene.getContext('2d').getImageData(0, 0, w, h).data;
+  const frame = ctx.createImageData(w, h);
+  const pixels = frame.data;
+
+  // Write into the green channel of the readback, before beam deflection.
+  function packet(x, y, count, unit, gain, reflected = false) {
+    const polarity = reflected || rand() > .27 ? 1 : -1;
+    const step = unit * 7;
+    const slip = rand() < .36 ? Math.round(rand() * 10 - 5) : 0;
+    x = Math.round(x / step) * step;
+    y = Math.round(y);
+    const channel = polarity > 0 && terminal?.channel(y, unit, reflected);
+    for (let i = 0; i < count; ++i, x += step) {
+      if (x < 7 || x + step + 7 >= w || rand() < .21) continue;
+      const pos = 4 * ((y + 4 * unit) * w + x + 2 * unit) + 1;
+      const light = charge[pos];
+      const edge = Math.abs(charge[pos - 12] - charge[pos + 12]);
+      const coupling = clamp((light + edge - 10) / 76);
+      const strength = gain * (.1 + .9 * coupling) * (.32 + .68 * rand());
+      const bits = Math.floor(rand() * 256) | (rand() < .07 ? 256 : 0);
+      const u = 2*x/w-1, v = 2*y/h-1;
+      const glyph = {
+        x: Math.round(x + u*(22-20*v*v)), y: Math.round(y + v*(11-10*u*u)),
+        unit, index: i, bits
+      };
+      glyphs.push(glyph);
+      if (channel) {
+        channel(glyph, strength);
+        continue;
+      }
+      function bar(left, top, width, height) {
+        for (let v = top * unit; v < (top + height) * unit; ++v) {
+          const shift = v > 3 * unit ? slip : 0;
+          let p = 4 * ((y + v) * w + x + left * unit + shift);
+          for (let u = 0; u < width * unit; ++u, p += 4) {
+            const g = charge[p + 1];
+            const delta = (polarity > 0 ? 238 - g : -g) * strength;
+            charge[p + 1] += delta;
+            if (reflected) charge[p] += delta * .32;
+          }
+        }
+      }
+      segments(bits, bar);
+    }
+  }
+
+  for (let i = 0; i < 148; ++i) {
+    const x = 560 + rand() * 876;
+    const y = 407 - (x - 560) * .33 + (rand() - rand()) * 90;
+    const size = i < 9 ? 3 : rand() < .25 ? 2 : 1;
+    const pitch = size * 9;
+    packet(x, Math.round(y / pitch) * pitch, 3 + rand() * 14 / size, size, .32 + rand() * .67);
+  }
+  for (let i = 0; i < 44; ++i) {
+    const x = 700 + rand() * 815;
+    const y = i % 2 ? 454 + rand() * 57 : 413 - (x - 700) * .12 - rand() * 26;
+    packet(x, y, 5 + rand() * 17, 1, .68);
+  }
+  for (let i = 0; i < 30; ++i) {
+    const t = i / 30;
+    packet(488 - rand() * (8 + 13 * t), 484 + i * 9, 1 + rand() * 3, 1, .86 - .58 * t, true);
+  }
+
+  // The moving receiver adds the rest of the deflection over the passing train.
+  for (let y = 0; y < h; ++y) {
+    const v = 2 * y / h - 1;
+    const sync = slips.find(([start, length]) => y >= start && y < start + length);
+    let pull = 0;
+    if (sync) {
+      const [start, length, , , amplitude] = sync;
+      const t = (y - start) / length;
+      pull = amplitude * (1 - t) ** 2 * (Math.cos(t * 11) + rand() * .5 - .25);
+      if (terminal) pull *= .25;
+    }
+    const rowGain = .99 + .024 * rand() + .04 * Math.sin(y * .052);
+    let persistence = 0, signal = 0;
+    for (let x = 0; x < w; ++x) {
+      const u = 2 * x / w - 1;
+      const r2 = u * u + v * v;
+      const slip = sync ? pull * clamp(1.5 - 1.5 * Math.abs(x - sync[2]) / sync[3]) : 0;
+      const sx = Math.max(3, Math.min(w - 4, x - u * (22 - 20 * v * v) + slip));
+      const sy = y - v * (11 - 10 * u * u);
+      const col = Math.floor(sx), row = Math.floor(sy);
+      const dx = sx - col, dy = sy - row;
+      const fx = dx * dx * (3 - 2 * dx), fy = dy * dy * (3 - 2 * dy);
+      const p = 4 * (row * w + col) + 1;
+      const q = p + w * 4;
+      const top = charge[p] * (1 - fx) + charge[p + 4] * fx;
+      const bottom = charge[q] * (1 - fx) + charge[q + 4] * fx;
+      const g = top + (bottom - top) * fy;
+      const lime = clamp((charge[p - 1] - charge[p + 1] - 2) / 44);
+      signal = Math.max(lime * (g - 108), signal * .92);
+      const burst = clamp(Math.abs(slip) / 10);
+      const scan = 1 + Math.cos(sy * 1.94) * (.24 - g * .00042);
+      const gain = rowGain * (1 - .105 * r2 * r2) * scan;
+      if (train && x >= train.left && y >= train.top && y < train.bottom) {
+        train.project(x, y, sx, sy, gain);
+      }
+      persistence = Math.max(g - 48, persistence * (.91 + burst * .075));
+      const light = (Math.max(0, g - 9) + persistence * (.025 + burst * .32)) * gain;
+      const split = .035 + .16 * clamp(r2 - .52) + .6 * burst;
+      const ghost = (charge[p - 8] - charge[p + 8]) * split;
+      const triad = (x % 3 - 1) * light * .034;
+      const k = 4 * (y * w + x);
+      pixels[k]     = 2 + light * (.63 + .0013 * light + lime * .48) + ghost + triad + signal * .35;
+      pixels[k + 1] = 4 + light * (1.35 - .0007 * light + lime * .22) - ghost * .24 + signal * .29;
+      pixels[k + 2] = 5 + light * (1.12 - .0002 * light - lime * .78) - ghost - triad;
+      pixels[k + 3] = 255;
+    }
+  }
+  ctx.putImageData(frame, 0, 0);
+
+  const emission = paper(w / 4, Math.ceil(h / 4));
+  const blur = emission.getContext('2d');
+  blur.drawImage(ctx.canvas, 0, 0, emission.width, emission.height);
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.filter = 'blur(5px)';
+  ctx.globalAlpha = .32;
+  ctx.drawImage(emission, 0, 0, w, h);
+  ctx.restore();
+}
+
+function drawPrint(ctx, scene) {
+  // Two angled screens. The oxide impression misses the graphite key slightly on its lower edge.
+  const pixels = scene.getContext('2d').getImageData(0, 0, WIDTH, HEIGHT).data;
+  const print = ctx.createImageData(WIDTH, HEIGHT);
+  const out = print.data;
+  const rand = random(682);
+  const step = 2 * Math.PI / 5.8;
+  const phase = Float32Array.from({ length: 512 }, (_, i) => Math.cos(i * Math.PI / 256));
+  const wave = angle => phase[Math.round(angle * (256 / Math.PI)) & 511];
+  for (let y = 0; y < HEIGHT; ++y) {
+    const tooth = (rand() - .5) * .014;
+    const slip = Math.round(2.7 + 1.26 * wave(y * .024));
+    for (let x = 0, i = y * WIDTH * 4; x < WIDTH; ++x, i += 4) {
+      const l = pixels[i + 1];
+      const j = (Math.max(0, y-2) * WIDTH + Math.max(0, x-slip)) * 4;
+      const a = clamp((l - 9) / 161), b = clamp((pixels[j + 1] - 17) / 168);
+      const plate = .5 + .25 * wave((.954*x + .3*y)*step) + .25 * wave((.3*x - .954*y)*step);
+      const speck = (rand() + rand() - 1) * .12;
+      const dot = clamp(8 * (a * .88 + .08 + tooth + speck - plate));
+      const ink = clamp(.59 * dot + .62 * a + .07 * b);
+      const screen = .5 + .5 * wave((.54*x + .84*y)*step*1.17);
+      const pigment = clamp((b-.14) * 1.56) * (.42 + .58 * clamp((b-screen)*6));
+      const signal = clamp((pixels[i+1] - pixels[i+2] - 2) * .065);
+      const copper = Math.max(pigment * (1-ink), signal);
+      const black = ink * (1-signal*.83);
+      const fiber = 71 * speck;
+      out[i] = 232 - 211*black - 40*copper + fiber;
+      out[i+1] = 227 - 205*black - 147*copper + fiber;
+      out[i+2] = 215 - 191*black - 161*copper + fiber;
+      out[i+3] = 255;
+    }
+  }
+  ctx.putImageData(print, 0, 0);
+}
+
+// Flatten three of the original bracket windows and their ribs into a repeating
+// strip. A uniform distance along the track is a difference in inverse depth.
+const farJoint = 943, nearJoint = 1516;
+const nearDepth = 1 / (nearJoint - 350);
+const carLength = 1 / (farJoint - 350) - nearDepth;
+const stripWidth = 1024, stripHeight = 480, sill = 260;
+
+function carriageStrip() {
+  // The smallest of these windows will pass right by the viewer. Supersample
+  // its strokes before undoing the perspective, not after enlarging it.
+  const resolution = 3, left = farJoint-12, top = 150;
+  const plate = paper((WIDTH-left)*resolution, 560*resolution);
+  const ctx = plate.getContext('2d', { alpha: false, willReadFrequently: true });
+  ctx.scale(resolution, resolution);
+  ctx.translate(-left, -top);
+  drawPanels(ctx, farJoint);
+  ctx.resetTransform();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.filter = 'blur(9px)';
+  ctx.globalAlpha = .31;
+  ctx.drawImage(plate, 0, 0);
+
+  const source = ctx.getImageData(0, 0, plate.width, plate.height).data;
+  const strip = new Uint8ClampedArray(stripWidth * stripHeight);
+  for (let i = 0; i < stripWidth; i++) {
+    const x = 350 + 1 / (nearDepth + carLength * (i+.5)/stripWidth);
+    const scale = (x-550)/850;
+    const col = (x-left)*resolution - .5;
+    const dx = col % 1;
+    const edge = clamp(Math.min(i, stripWidth-i-1)/10);
+    const joint = edge*edge*(3-2*edge);
+    for (let j = 0; j < stripHeight; j++) {
+      const row = (455 + (j-sill+.5)*scale - top)*resolution - .5;
+      const p = 4 * (Math.floor(row)*plate.width + Math.floor(col)) + 1;
+      const q = p + plate.width*4;
+      const a = source[p] + dx*(source[p+4]-source[p]);
+      const b = source[q] + dx*(source[q+4]-source[q]);
+      strip[j*stripWidth+i] = (a + (row%1)*(b-a))*joint;
+    }
+  }
+
+  // Filter the fine punctuation before it shrinks into the distance.
+  const levels = [strip];
+  for (let w = stripWidth, h = stripHeight; w > 64; w /= 2, h /= 2) {
+    const src = levels.at(-1);
+    const next = new Uint8ClampedArray(w*h/4);
+    for (let y = 0, k = 0; y < h; y += 2) {
+      for (let x = 0; x < w; x += 2) {
+        const p = y*w+x;
+        next[k++] = (src[p] + src[p+1] + src[p+w] + src[p+w+1]) / 4;
+      }
+    }
+    levels.push(next);
+  }
+  return levels;
+}
+
+function trainProjection() {
+  const left = 594, top = 154, bottom = 718;
+  const width = WIDTH-left, height = bottom-top;
+  const start = new Uint16Array(height).fill(width);
+  const surface = new Float32Array(width*height*4);
+
+  // Use the deflected coordinates from the receiver, not the screen grid.
+  // The scanlines and tears stay fixed as each carriage passes behind them.
+  function project(x, y, sx, sy, gain) {
+    if (sx <= 612) return;
+    const scale = 850/(sx-550);
+    const v = (sy-455)*scale + sill;
+    if (v < 8 || v >= stripHeight-24) return;
+    const level = Math.min(4, Math.max(0, Math.round(Math.log2(scale))));
+    const u = (1/(sx-350) - nearDepth) / carLength;
+    const row = y-top, col = x-left;
+    start[row] = Math.min(start[row], col);
+    const p = (row*width + col)*4;
+    surface[p] = u*stripWidth;
+    surface[p+1] = v/(1<<level) - .5;
+    surface[p+2] = level;
+    surface[p+3] = gain * Math.sqrt(clamp((sx-612)/257));
+  }
+
+  function painter(ctx) {
+    const levels = carriageStrip();
+    const frame = ctx.getImageData(left, top, width, height);
+    const pixels = frame.data;
+    const background = pixels.slice();
+    return distance => {
+      const travel = (distance % 1)*stripWidth;
+      for (let y = 0; y < height; y++) {
+        const end = (y+1)*width*4;
+        for (let p = (y*width+start[y])*4; p < end; p += 4) {
+          const gain = surface[p+3];
+          if (!gain) continue;
+          const level = surface[p+2];
+          const strip = levels[level];
+          const w = stripWidth >> level;
+          const u = (surface[p]-travel)/(1<<level) - .5;
+          const v = surface[p+1];
+          const col = Math.floor(u), row = Math.floor(v);
+          const dx = u-col, dy = v-row;
+          const a = row*w + (col & (w-1)), b = row*w + ((col+1) & (w-1));
+          const hi = strip[a] + dx*(strip[b]-strip[a]);
+          const lo = strip[a+w] + dx*(strip[b+w]-strip[a+w]);
+          const emission = hi + dy*(lo-hi);
+          const light = emission*(gain + (1-gain)*.0014*emission);
+          const fringe = (strip[b]-strip[a])*.09*gain;
+          pixels[p] = background[p] + light*(.63 + .0013*light)*(1-background[p]/255) + fringe;
+          pixels[p+1] = background[p+1] + light*(1.35 - .0007*light)*(1-background[p+1]/255);
+          pixels[p+2] = background[p+2] + light*(1.12 - .0002*light)*(1-background[p+2]/255) - fringe;
+        }
+      }
+      ctx.putImageData(frame, left, top);
+    };
+  }
+  return { left, top, bottom, project, painter };
+}
+
+// The static CRT pass is expensive. Move only the underlying fog density at quarter
+// resolution, using neutral grey to leave the phosphor exposure unchanged.
+function fogPainter(layer, { light, wind, stride }) {
+  const { width, height } = layer;
+  const ctx = layer.getContext('2d');
+  const field = ctx.createImageData(width, height);
+  const pixels = field.data;
+  const columns = [];
+  for (let i = 0; i < width; ++i) {
+    const x = 4*i + 2;
+    // Stop at the canopy, the train's roof glints and the signal mast.
+    const canopy = (990-x)*.78;
+    const distance = Math.max(0, x-550);
+    const train = 465 - distance*(.25 + .000036*distance) - 25*clamp(distance/100);
+    const first = Math.max(0, Math.ceil(canopy/4));
+    const last = Math.floor(train/4);
+    if (last <= first) continue;
+    columns.push({ i, x, first, last });
+    for (let j = first; j < last; ++j) {
+      const y = 4*j + 2;
+      const edge = Math.min((y-canopy)/38, (train-y)/31, (x-409)/90);
+      const lamp = (Math.hypot(x-484, y-405) - 18)/28;
+      const mast = (Math.hypot(x-484, Math.max(0, 405-y)) - 7)/22;
+      const fade = clamp(Math.min(edge, lamp, mast));
+      pixels[4*(j*width+i)+3] = 255 * fade*fade*(3-2*fade);
+    }
+  }
+
+  return seconds => {
+    const strength = 1 - (1-clamp(seconds/1.5))**3;
+    for (const { i, x, first, last } of columns) {
+      for (let j = first; j < last; ++j) {
+        const y = 4*j + 2;
+        const v = y + .32*(x-550);
+        // A slow bank lifts off the bend. Smaller wisps travel faster along its folds.
+        const lift = wind((x-11*seconds)/137, (v+2*seconds)/62);
+        const roll = wind((x-18*seconds)/76 + .45*lift, (v+seconds)/28 + .67*lift);
+        const wisp = wind((x-26*seconds)/42 + .36*roll, v/12 + lift + .6*roll);
+        const row = Math.max(0, (y + 24*lift + 12*roll + 4*wisp)/2);
+        const sample = Math.floor(row)*stride + x/2;
+        const density = light[sample] + (light[sample+stride]-light[sample]) * (row%1);
+        const base = light[y/2*stride + x/2];
+        const change = (density*(1 + .38*roll + .23*wisp) - base)/(base+26);
+        const level = 127.5 + 150*strength*change;
+        const p = 4*(j*width+i);
+        pixels[p] = pixels[p+1] = pixels[p+2] = level;
+      }
+    }
+    ctx.putImageData(field, 0, 0);
+  };
+}
+
+const tile = 12;
+function createAlphabet() {
+  // Each tile includes a dim halo so re-keying a row never needs a per-frame blur.
+  const alphabet = paper(16*tile, 32*tile);
+  const ink = alphabet.getContext('2d');
+  ink.fillStyle = '#c4ffe9';
+  for (let code = 0; code < 512; ++code) {
+    const x = (code & 15)*tile + 3, y = (code >> 4)*tile + 2;
+    segments(code, (u, v, w, h) => ink.fillRect(x+u, y+v, w, h));
+  }
+  ink.filter = 'blur(1px)';
+  ink.globalAlpha = .45;
+  ink.drawImage(alphabet, 0, 0);
+  return alphabet;
+}
+
+const alphabet = createAlphabet();
+
+function terminalPainter(ctx, source) {
+  const refreshPeriod = 6.8;
+  const rowsPerSecond = (HEIGHT+192)/refreshPeriod;
+  const rand = random(1781);
+  const cells = [];
+
+  function channel(y, unit, reflected) {
+    if (unit === 1 && rand() > (reflected ? .65 : .36)) return;
+    const interval = refreshPeriod / (rand() < .55 ? 2 : 1);
+    const start = (y+48)/rowsPerSecond + (rand()-.5)*.4;
+    const step = .039 + .037*rand();
+    return ({ x, y, index, bits }, strength) => {
+      cells.push({
+        x: x - 3*unit, y: y - 2*unit, size: unit*tile, bits, strength, interval,
+        delay: (start + index*step) % interval,
+        stride: 1 + 2*Math.floor(127*rand())
+      });
+    };
+  }
+
+  function refresh(seconds) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    for (const cell of cells) {
+      const t = seconds - cell.delay;
+      const pass = Math.floor(t / cell.interval);
+      const age = t - pass*cell.interval;
+      const charge = clamp(1-age/.68)**2;
+      const scramble = Math.max(0, 4-Math.floor(age*10));
+      const code = (cell.bits & 256) | ((cell.bits + cell.stride*(5*(pass+1)+scramble)) & 255);
+      ctx.globalAlpha = clamp(.92*cell.strength + charge*(.19 + cell.strength));
+      ctx.drawImage(alphabet, (code & 15)*tile, (code >> 4)*tile, tile, tile,
+                    cell.x, cell.y, cell.size, cell.size);
+    }
+    ctx.restore();
+  }
+
+  // Borrow the current rows, including any moving windows. An offset red
+  // afterimage trails the displaced green beam until it locks again.
+  const echo = paper(WIDTH, Math.max(...slips.map(s => s[1])));
+  const tint = echo.getContext('2d', { alpha: false, willReadFrequently: true });
+  function loseSync(seconds) {
+    for (const [row, height, centre, reach, shift, start] of slips) {
+      const age = (seconds % 14.6) - start;
+      if (age < 0 || age >= .62) continue;
+      const envelope = clamp(age/.055) * (1-age/.62)**2;
+      const x = Math.max(0, centre-reach), w = Math.min(WIDTH, centre+reach)-x;
+      tint.globalCompositeOperation = 'source-over';
+      tint.drawImage(source, 0, row, WIDTH, height, 0, 0, WIDTH, height);
+      tint.globalCompositeOperation = 'multiply';
+      tint.fillStyle = '#ff583b';
+      tint.fillRect(0, 0, WIDTH, height);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, row, w, height);
+      ctx.clip();
+      for (let j = 0; j < height; j++) {
+        const pull = shift*envelope*(1-j/height)**2;
+        const dx = Math.round(pull*(Math.cos(j*.57 - age*17) + .17*Math.sin(j*9+age*43)));
+        if (!dx) continue;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = Math.min(1, 2.5*envelope);
+        ctx.drawImage(source, 0, row+j, WIDTH, 1, dx, row+j, WIDTH, 1);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = .62*envelope;
+        ctx.drawImage(echo, 0, j, WIDTH, 1, Math.round(-.48*dx), row+j, WIDTH, 1);
+      }
+      ctx.restore();
+    }
+  }
+
+  function paint(seconds) {
+    ctx.drawImage(source, 0, 0);
+    refresh(seconds);
+    loseSync(seconds);
+  }
+  return { channel, paint };
+}
+
+// Each trail samples the same path by distance, not by pointer event frequency.
+function hash(n) {
+  let x = Math.imul(n ^ 0x9e3779b9, 0x21f0aaad);
+  x = Math.imul(x ^ (x >>> 16), 0x735a2d97);
+  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+}
+
+function newStroke() {
+  return { points: [], tip: null, release: null };
+}
+
+function aperture(age) {
+  return 1 - (1 - clamp((age-.12)/.38))**3;
+}
+
+function releaseTip(stroke, now, mode) {
+  const tip = stroke.tip;
+  if (!tip) return;
+  if (mode.scan) {
+    const size = aperture(now-tip.t);
+    if (size) stroke.release = { x: tip.x, y: tip.y, t: now, size };
+  }
+  stroke.tip = null;
+}
+
+function moveTip(stroke, x, y, t, mode) {
+  const { points, tip } = stroke;
+  if (tip && Math.abs(x-tip.x) < 1 && Math.abs(y-tip.y) < 1) return;
+  if (!tip) points.length = 0;
+  if (mode.scan) releaseTip(stroke, t, mode);
+  stroke.tip = { x, y, t };
+  if (mode.scan) return;
+  if (mode.inspect) {
+    points[0] = stroke.tip;
+    return;
+  }
+  const last = points.at(-1);
+  if (!last || t-last.t > 1.6) {
+    points.length = 0;
+    points.push({ x, y, t, i: 0 });
+    return;
+  }
+  const dx = x-last.x, dy = y-last.y;
+  const steps = Math.hypot(dx, dy)/6;
+  for (let j = 1; j <= steps; j++) {
+    const u = j/steps;
+    points.push({ x: last.x+dx*u, y: last.y+dy*u, t: last.t+(t-last.t)*u, i: last.i+j });
+  }
+}
+
+function trackPointer(canvas, mode) {
+  const stroke = newStroke();
+  function move(event) {
+    if (!event.isPrimary || reduced.matches) return;
+    const x = event.offsetX/canvas.clientWidth, y = event.offsetY/canvas.clientHeight;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return leave();
+    moveTip(stroke, x*canvas.width, y*canvas.height, performance.now()/1000, mode ?? activeTrail);
+  }
+  function leave() { releaseTip(stroke, performance.now()/1000, mode ?? activeTrail); }
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerdown', move);
+  canvas.addEventListener('pointerleave', leave);
+  canvas.addEventListener('pointercancel', leave);
+  canvas.addEventListener('pointerup', e => { if (e.pointerType === 'touch') leave(); });
+  return stroke;
+}
+
+function paintTrail(ctx, stroke, now, scene, mode) {
+  const { points, tip, release } = stroke;
+  // Hold an instrument at the exact pixel until the pointer leaves.
+  if (mode.inspect && tip) tip.t = now;
+  let first = Math.max(0, points.length-256);
+  while (first < points.length && now-points[first].t >= 1.6) first++;
+  if (first) points.splice(0, first);
+  if (release && now-release.t >= .28) stroke.release = null;
+  ctx.save();
+  if (mode.scan) {
+    if (stroke.release) scanWindow(ctx, scene, mode.scan, release, release.size, (1-(now-release.t)/.28)**2);
+    if (tip) scanWindow(ctx, scene, mode.scan, tip, aperture(now-tip.t), 1);
+  } else if (points.length) {
+    mode.paint(ctx, points, now, scene);
+  }
+  ctx.restore();
+}
+
+function glyphRewrite(ctx, points, now, scene) {
+  const head = points.at(-1);
+  const fade = clamp(1-(now-head.t)/.6);
+  if (!fade) return;
+  const words = ['0xC0FFEE', 'return', '0b101101', 'async', 'await', '0xFF', 'void', 'null'];
+  const seed = Math.floor(head.x/24) + 31*Math.floor(head.y/24);
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'center';
+  const { glyphs, left, top, scale } = sceneGeometry.get(scene);
+  for (const cell of glyphs) {
+    const x = (cell.x-left)*scale, y = (cell.y-top)*scale, unit = cell.unit*scale;
+    const r = ((x+3*unit-head.x)/154)**2 + ((y+4*unit-head.y)/92)**2;
+    if (r >= 1) continue;
+    const word = words[(seed + Math.floor(cell.y/9)) % words.length];
+    const strength = clamp(2.5*(1-r))*fade;
+    // Replace each selected glyph in its own cell, not in a separate text panel.
+    ctx.globalAlpha = strength;
+    ctx.fillStyle = r < .23 ? '#d5ff87' : '#04140e';
+    ctx.fillRect(x-unit, y-unit, 7*unit, 9*unit);
+    ctx.fillStyle = r < .23 ? '#07170a' : '#87ffb1';
+    ctx.font = `bold ${10*unit}px monospace`;
+    ctx.fillText(word[cell.index % word.length], x+2.5*unit, y-unit);
+  }
+}
+
+// The old window stays at its last reading while the hairline follows the mouse.
+function scanWindow(ctx, scene, render, tip, amount, opacity) {
+  const horizontal = render === wireScan;
+  const w = 280, h = 168;
+  const x = Math.round(tip.x), y = Math.round(tip.y);
+  const a = horizontal ? w/2 : 1.5+(w/2-1.5)*amount;
+  const b = horizontal ? 1.5+(h/2-1.5)*amount : h/2;
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.translate(x, y);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-a, -b, 2*a, 2*b);
+  ctx.clip();
+  if (amount > 0) {
+    render(ctx, scene, x-w/2, y-h/2, w, h);
+  } else {
+    ctx.globalCompositeOperation = 'difference';
+    ctx.fillStyle = horizontal ? '#e4baff' : '#a9faff';
+    ctx.fillRect(-a, -b, 2*a, 2*b);
+  }
+  ctx.restore();
+  ctx.strokeStyle = horizontal ? '#e4baff' : '#a9faff';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(-a, -b, 2*a, 2*b);
+  ctx.globalAlpha = opacity*(.32-.2*amount);
+  ctx.fillStyle = '#efffff';
+  if (horizontal) ctx.fillRect(-a, -1, 2*a, 2);
+  else ctx.fillRect(-1, -b, 2, 2*b);
+  ctx.globalAlpha = opacity;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      ctx.moveTo(sx*(a-13), sy*b);
+      ctx.lineTo(sx*a, sy*b);
+      ctx.lineTo(sx*a, sy*(b-13));
+    }
+  }
+  ctx.stroke();
+  ctx.fillRect(-7, -1, 14, 2);
+  ctx.fillRect(-1, -7, 2, 14);
+  ctx.restore();
+}
+
+// Both probes read only their local window, before the pointer marks are drawn.
+function exposePixels(ctx, scene, x, y, w, h, edges) {
+  const frame = scene.getContext('2d').getImageData(x, y, w, h);
+  const data = frame.data;
+  for (let j = 0, k = 0; j < h; ++j) {
+    const dy = (2*j/h-1)**2;
+    for (let i = 0; i < w; ++i, k += 4) {
+      const g = data[k+1];
+      const dx = i+1 < w ? data[k+5]-g : 0;
+      const down = j+1 < h ? data[k+4*w+1]-g : 0;
+      const slope = Math.min(255, (Math.abs(dx)+Math.abs(down))*2.6);
+      if (edges) {
+        data[k] = 14 + 2*slope;
+        data[k+1] = 5 + .72*slope;
+        data[k+2] = 18 + Math.max(0, slope-135);
+        data[k+3] = 255 * clamp((1-dy-(2*i/w-1)**2)*3);
+      } else {
+        const film = 1 - Math.sqrt(g/255);
+        data[k] = 8 + 58*film*film + .94*slope;
+        data[k+1] = 15 + 155*film + .66*slope;
+        data[k+2] = 35 + 188*film + .43*slope;
+      }
+    }
+  }
+  const plate = exposePixels.plate ??= paper(w, h).getContext('2d');
+  plate.putImageData(frame, 0, 0);
+  ctx.drawImage(plate.canvas, -w/2, -h/2);
+}
+
+function filmScan(ctx, scene, x, y, w, h) {
+  exposePixels(ctx, scene, x, y, w, h, false);
+  ctx.fillStyle = '#001f4250';
+  for (let i = -w/2; i < w/2; i += 28) ctx.fillRect(i, -h/2, 1, h);
+  for (let j = -h/2; j < h/2; j += 28) ctx.fillRect(-w/2, j, w, 1);
+}
+
+function edgeTrace(ctx, points, now, scene) {
+  const p = points.at(-1);
+  ctx.globalAlpha = clamp(1-(now-p.t)/.55);
+  if (!ctx.globalAlpha) return;
+  const x = Math.round(p.x), y = Math.round(p.y);
+  ctx.translate(x, y);
+  exposePixels(ctx, scene, x-140, y-84, 280, 168, true);
+  ctx.strokeStyle = '#ffb071';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, 11, 0, 2*Math.PI);
+  ctx.stroke();
+}
+
+function sampleLight(scene, x, y, w, h, cols, rows) {
+  const sampler = sampleLight.ctx ??= paper(48, 24).getContext('2d', { willReadFrequently: true });
+  sampler.clearRect(0, 0, cols, rows);
+  sampler.drawImage(scene, x, y, w, h, 0, 0, cols, rows);
+  return sampler.getImageData(0, 0, cols, rows).data;
+}
+
+function wireScan(ctx, scene, x, y, w, h) {
+  const cols = 36, rows = 18;
+  const light = sampleLight(scene, x, y, w, h, cols, rows);
+  const prev = wireScan.ridge ??= new Float32Array(cols);
+  ctx.fillStyle = '#0c0823';
+  ctx.fillRect(-w/2, -h/2, w, h);
+  for (let j = 0; j < rows; j++) {
+    const v = j/(rows-1);
+    const ridge = new Path2D(), ribs = new Path2D();
+    for (let i = 0; i < cols; i++) {
+      const u = i/(cols-1);
+      const px = (u-.5)*240 + (v-.5)*30;
+      const z = Math.sqrt(light[(j*cols+i)*4+1]/255);
+      const py = -17 + v*92 - 64*z;
+      ridge.lineTo(px, py);
+      if (j) {
+        ribs.moveTo(px-30/(rows-1), prev[i]);
+        ribs.lineTo(px, py);
+      }
+      prev[i] = py;
+    }
+    line(ctx, ribs, '#a68aff', .9, .72);
+    line(ctx, ridge, j%4 === 0 ? '#fff4ff' : '#da8fff', 1.4, .88);
+  }
+}
+
+function textMode(ctx, points, now, scene) {
+  const head = points.at(-1);
+  const fade = clamp(1-(now-head.t)/.65);
+  if (!fade) return;
+  const cols = 29, rows = 13, cw = 11, ch = 16;
+  const x = (Math.floor(head.x/cw)-14)*cw;
+  const y = (Math.floor(head.y/ch)-6)*ch;
+  const light = sampleLight(scene, x, y, cols*cw, rows*ch, cols, rows);
+  const ramp = ' .:;~=+x#%@';
+  ctx.font = 'bold 17px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let j = 0; j < rows; ++j) {
+    for (let i = 0; i < cols; ++i) {
+      const u = x+i*cw, v = y+j*ch;
+      const power = clamp(4*(1-((u+cw/2-head.x)/156)**2-((v+ch/2-head.y)/106)**2));
+      if (!power) continue;
+      const value = Math.sqrt(light[(j*cols+i)*4+1]/255);
+      ctx.globalAlpha = fade*power;
+      ctx.fillStyle = '#030f0b';
+      ctx.fillRect(u, v, cw, ch);
+      ctx.fillStyle = value > .7 ? '#effff6' : value > .35 ? '#6fffaa' : '#278c59';
+      ctx.fillText(ramp[Math.round(value*(ramp.length-1))], u+cw/2, v+ch/2);
+    }
+  }
+}
+
+const listings = new Map();
+
+function sourcePeek(ctx, points, now, scene) {
+  const p = points.at(-1);
+  const fade = clamp(1-(now-p.t)/.7);
+  if (!fade) return;
+  const { left, top, scale } = sceneGeometry.get(scene);
+  const x = left+p.x/scale, y = top+p.y/scale;
+  const track = 480 + Math.max(0, x-550)*.25;
+  const region = Math.abs(x-484) < 27 && y > 380 && y < 480 ? drawSignal
+    : y > track+18 ? drawWater : y > track-18 ? drawTrack
+    : x > 620 && y > 459-(x-550)*.28 ? trainProjection
+    : y < (990-x)*.78 ? (y < 170 ? drawCanopy : drawPillars) : drawAir;
+  if (!listings.has(region)) {
+    const rows = region.toString().split('\n');
+    listings.set(region, rows.map(row => row.split(/(\b(?:function|const|let|return|for|if|new|Math)\b|\b\d+\.?\d*\b)/)));
+  }
+  const rows = listings.get(region);
+  const first = 1+Math.floor(clamp(y/HEIGHT)*Math.max(0, rows.length-6));
+  const width = 420;
+  const px = Math.max(5, Math.min(scene.width-width-5, p.x-width/2));
+  const py = Math.max(5, Math.min(scene.height-153, p.y-74));
+  ctx.globalAlpha = fade;
+  ctx.translate(Math.floor(px), Math.floor(py));
+  ctx.fillStyle = '#060d17ef';
+  ctx.fillRect(0, 0, width, 148);
+  ctx.font = 'bold 16px monospace';
+  ctx.textBaseline = 'middle';
+  const unit = ctx.measureText('0').width;
+  for (let j = 0; j < 6; ++j) {
+    const n = j ? first+j-1 : 0;
+    if (!rows[n]) break;
+    const y = 15+j*24;
+    if (j === 3) {
+      ctx.fillStyle = '#183953';
+      ctx.fillRect(0, y-11, width, 22);
+    }
+    ctx.fillStyle = '#708aa5';
+    ctx.fillText(n+1, 6, y);
+    let x = 42;
+    for (const token of rows[n]) {
+      ctx.fillStyle = /^\d/.test(token) ? '#ffb368' : /^[a-zA-Z]+$/.test(token) ? '#d299ff' : '#cbfaff';
+      const space = Math.floor((width-8-x)/unit);
+      if (token.length > space) {
+        ctx.fillText(token.slice(0, Math.max(0, space-1))+'…', x, y);
+        break;
+      }
+      ctx.fillText(token, x, y);
+      x += unit*token.length;
+    }
+  }
+}
+
+function logicProbe(ctx, points, now, scene) {
+  const tip = points.at(-1), fade = clamp((1.5 - (now - tip.t)) / .78);
+  if (!fade) return;
+  const x = Math.max(0, Math.min(scene.width - 1, Math.floor(tip.x)));
+  const y = Math.max(0, Math.min(scene.height - 1, Math.floor(tip.y)));
+  const first = Math.max(0, Math.min(scene.width - 241, x - 120));
+  const row = scene.getContext('2d', { willReadFrequently: true }).getImageData(first, y, 241, 1).data;
+  const left = Math.max(40, Math.min(scene.width - 249, first));
+  const base = Math.max(132, y - 12), cursor = x - first;
+  ctx.translate(left + .5, base + .5);
+  ctx.globalAlpha = fade * fade * (3 - 2 * fade);
+  ctx.lineJoin = ctx.lineCap = 'round';
+  wash(ctx, 104, -54, 228, 132, '#000000', .97);
+  ctx.fillStyle = '#06110099';
+  ctx.fillRect(0, -96, 240, 96);
+  const grid = new Path2D(), ticks = new Path2D();
+  for (let i = 0; i <= 240; i += 8) {
+    if (!(i % 40)) { grid.moveTo(i, -96); grid.lineTo(i, 0); }
+    ticks.moveTo(i, 0); ticks.lineTo(i, i % 40 ? 3 : 8);
+  }
+  for (let i = 0; i <= 96; i += 24) {
+    grid.moveTo(0, -i); grid.lineTo(240, -i);
+    ticks.moveTo(-5, -i); ticks.lineTo(0, -i);
+  }
+  line(ctx, grid, '#bcff79', 1, .22);
+  line(ctx, ticks, '#bcff79', 1.5, .74);
+  const needle = new Path2D();
+  needle.moveTo(cursor, -102); needle.lineTo(cursor, 0); needle.lineTo(x - left, y - base);
+  line(ctx, needle, '#eeffba', 1.5, .84);
+  const trace = new Path2D();
+  let value, spot;
+  for (let i = 0; i <= 240; i++) {
+    const j = i * 4;
+    const luma = .2126 * row[j] + .7152 * row[j + 1] + .0722 * row[j + 2];
+    const db = 20 * Math.log10(luma / 255), v = -96 - 2 * Math.max(-48, db);
+    if (i === cursor) { value = db; spot = v; }
+    trace.lineTo(i, v);
+  }
+  const sweep = (now * .72 % 1) * 320 - 20;
+  const beam = ctx.createLinearGradient(sweep - 56, 0, sweep + 16, 0);
+  beam.addColorStop(0, '#adff43'); beam.addColorStop(.78, '#ffffef'); beam.addColorStop(1, '#adff43');
+  line(ctx, trace, '#78ff00', 12, .12);
+  line(ctx, trace, '#a2ff23', 6, .36);
+  line(ctx, trace, beam, 2.5);
+  wash(ctx, cursor, spot, 18, 18, '#c4ff37', .86);
+  ctx.fillStyle = '#ffffdd';
+  ctx.fillRect(cursor - 3.5, spot - 3.5, 7, 7);
+  ctx.fillRect(x - left - 2.5, y - base - 2.5, 5, 5);
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'right';
+  ctx.font = "600 16px 'Geist Mono', ui-monospace, monospace";
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
+  for (let i = 0; i <= 48; i += 24) {
+    ctx.strokeText(-i, -8, 2 * i - 96); ctx.fillText(-i, -8, 2 * i - 96);
+  }
+  ctx.textAlign = 'left';
+  ctx.font = "600 18px 'Geist Mono', ui-monospace, monospace";
+  const label = `Y′ ${value === -Infinity ? '−∞' : value.toFixed(1)} dB`;
+  ctx.strokeText(label, 0, -116); ctx.fillText(label, 0, -116);
+}
+
+function hexDump(ctx, points, now, scene) {
+  const tip = points.at(-1), fade = clamp((1.5 - (now - tip.t)) / .65);
+  if (!fade) return;
+  const x = Math.max(0, Math.min(scene.width - 1, Math.floor(tip.x)));
+  const y = Math.max(0, Math.min(scene.height - 1, Math.floor(tip.y)));
+  const first = Math.max(0, Math.min(scene.width - 3, x - 1));
+  const bytes = scene.getContext('2d', { willReadFrequently: true }).getImageData(first, y, 3, 1).data;
+  const left = Math.max(8, Math.min(scene.width - 236, x - 44));
+  const pin = Math.max(left + 12, Math.min(left + 216, x));
+  const opacity = fade * fade * (3 - 2 * fade);
+  const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
+  function readout(above) {
+    const top = above ? y - 120 : y + 24, dir = above ? -1 : 1;
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    const stem = new Path2D();
+    stem.moveTo(x + .5, y + dir * 8); stem.lineTo(pin + .5, y + dir * 24);
+    line(ctx, stem, '#131209', 4); line(ctx, stem, '#ffcf83', 1.5);
+    ctx.translate(left, top);
+    ctx.fillStyle = '#131209f5'; ctx.fillRect(0, 0, 228, 96);
+    ctx.strokeStyle = '#efb766'; ctx.lineWidth = 1;
+    ctx.strokeRect(.5, .5, 227, 95);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.font = "600 16px 'Geist Mono', ui-monospace, monospace";
+    ctx.fillStyle = '#e5ab61';
+    ctx.fillText('OFFSET', 36, 13);
+    ctx.fillText('R', 138, 13); ctx.fillText('G', 170, 13); ctx.fillText('B', 202, 13);
+    ctx.font = "600 18px 'Geist Mono', ui-monospace, monospace";
+    for (let i = 0; i < 3; i++) {
+      const cy = 36 + i * 24, selected = first + i === x;
+      const r = hex(bytes[i * 4], 2), g = hex(bytes[i * 4 + 1], 2), b = hex(bytes[i * 4 + 2], 2);
+      if (selected) {
+        ctx.fillStyle = '#ffd68c'; ctx.fillRect(4, cy - 11, 220, 22);
+      }
+      ctx.fillStyle = selected ? '#211402' : '#ffdfab';
+      ctx.fillText(hex((y * scene.width + first + i) * 4, 8), 36, cy);
+      ctx.fillText(r, 132, cy); ctx.fillText(g, 164, cy); ctx.fillText(b, 196, cy);
+      ctx.fillStyle = '#' + r + g + b; ctx.fillRect(12, cy - 8, 16, 16);
+      ctx.strokeStyle = selected ? '#211402' : '#ebbe7b'; ctx.strokeRect(12.5, cy - 7.5, 15, 15);
+    }
+    ctx.restore();
+  }
+  readout(y+124 > scene.height);
+  ctx.globalAlpha = opacity;
+  ctx.translate(x + .5, y + .5);
+  const target = new Path2D('M-8 -8H8V8H-8Z M-15 0H-5 M5 0H15 M0 -15V-5 M0 5V15');
+  line(ctx, target, '#131209', 4); line(ctx, target, '#ffda92', 1.8);
+}
+
+function vimBlock(ctx, points, now, scene) {
+  const head = points.at(-1), fade = clamp((1.08 - now + head.t) / .8);
+  if (!fade) return;
+  let start = Math.max(0, points.length - 33);
+  while (head.t - points[start].t > .5) start++;
+  const anchor = points[start];
+  const col = p => Math.min(scene.width - 12, Math.floor(p.x / 12) * 12);
+  const row = p => Math.min(scene.height - 24, Math.floor(p.y / 24) * 24);
+  const ax = col(anchor), ay = row(anchor), bx = col(head), by = row(head);
+  const x = Math.min(ax, bx), y = Math.min(ay, by);
+  const w = Math.abs(ax - bx) + 12, h = Math.abs(ay - by) + 24;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  // Lift the station's faint midtones before reversing the selection.
+  ctx.globalCompositeOperation = 'screen';
+  ctx.drawImage(scene, x, y, w, h, x, y, w, h);
+  ctx.globalCompositeOperation = 'difference';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(x, y, w, h);
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = '#889eff';
+  ctx.fillRect(x, y, w, h);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#15195352';
+  for (let j = 24; j < h; j += 24) ctx.fillRect(x, y + j - 1, w, 1);
+  ctx.fillStyle = '#edf1ffbd';
+  for (let i = 12; i < w; i += 12) ctx.fillRect(x + i, y, 1, 4);
+  ctx.strokeStyle = '#172258';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(ax + 1, ay + 1, 10, 22);
+  ctx.fillStyle = '#f4f7ff';
+  ctx.fillRect(bx, by, 12, 24);
+  ctx.fillStyle = '#253579';
+  ctx.fillRect(bx + 2, by + 19, 8, 3);
+  if (fade < 1) {
+    ctx.globalAlpha = 1 - fade;
+    ctx.drawImage(scene, x, y, w, h, x, y, w, h);
+  }
+  ctx.restore();
+
+  ctx.font = "bold 16px 'Geist Mono', ui-monospace, monospace";
+  ctx.textBaseline = 'middle';
+  const label = '-- VISUAL BLOCK --', width = Math.ceil(ctx.measureText(label).width) + 16;
+  const left = Math.max(4, Math.min(scene.width - width - 4, Math.round(x + (w - width) / 2)));
+  const top = y + h + 32 <= scene.height ? y + h + 4 : y - 28;
+  ctx.globalAlpha = fade;
+  ctx.fillStyle = '#11163b';
+  ctx.fillRect(left, top, width, 24);
+  ctx.fillStyle = '#c4d1ff';
+  ctx.fillText(label, left + 8, top + 13);
+}
+
+function bracketStack(ctx, points, now, scene) {
+  const head = points.at(-1), focus = clamp((1.5 - now + head.t) / .8);
+  if (!focus) return;
+  ctx.font = "bold 20px 'Geist Mono', ui-monospace, monospace";
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  function pair(type, x, y, reach, color, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#100b21';
+    ctx.lineWidth = 4;
+    ctx.strokeText('{[(<'[type], x - reach, y);
+    ctx.strokeText('}])>'[type], x + reach, y);
+    ctx.fillStyle = color;
+    ctx.fillText('{[(<'[type], x - reach, y);
+    ctx.fillText('}])>'[type], x + reach, y);
+  }
+  const fx = Math.max(20, Math.min(scene.width - 20, head.x));
+  const fy = Math.max(14, Math.min(scene.height - 14, head.y));
+  for (let j = Math.max(0, points.length - 108); j < points.length; j++) {
+    const p = points[j];
+    if (p.i % 18) continue;
+    const age = now - p.t;
+    if (age >= 1.45) continue;
+    const x = Math.max(50, Math.min(scene.width - 50, p.x));
+    const y = Math.max(38, Math.min(scene.height - 38, p.y));
+    const clearance = Math.max(Math.abs(x - fx) / 62, Math.abs(y - fy) / 44);
+    const light = clamp((108 - head.i + p.i) / 24) * clamp(clearance);
+    const fan = clamp((age - .1) / .28) * clamp((1.04 - age) / .4);
+    const step = 24 * fan * fan * (3 - 2 * fan);
+    for (let d = 0; d < 3; ++d) {
+      const enter = clamp((age - .07 * d) / .18);
+      const exit = clamp((1.45 - .1 * d - age) / .18);
+      const alpha = light * enter * exit;
+      if (!alpha) continue;
+      const reach = 8 + 16 * (2 - d) * (1 - (1 - enter * exit) ** 3);
+      const row = y + (d - 1) * step;
+      const color = d === 0 ? '#ec91ff' : d === 1 ? '#ff8679' : '#ffdb70';
+      if (d < 2 && step > 12) {
+        ctx.globalAlpha = .55 * alpha * (step - 12) / 12;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let side = -1; side <= 1; side += 2) {
+          ctx.moveTo(x + side * reach, row + 12);
+          ctx.lineTo(x + side * reach, row + step);
+          ctx.lineTo(x + side * (reach - 8), row + step);
+        }
+        ctx.stroke();
+      }
+      pair((p.i / 18 + d) % 3, x, row, reach, color, alpha);
+    }
+  }
+  ctx.globalAlpha = focus;
+  wash(ctx, fx, fy, 32, 24, '#d356ff', .52);
+  pair(3, fx, fy, 12, '#fff3ff', focus);
+  ctx.fillRect(Math.round(fx) - 1, Math.round(fy) - 10, 3, 20);
+}
+
+function gitGraph(ctx, points, now, scene) {
+  const head = points.at(-1), age = now - head.t;
+  if (age >= 1.5) return;
+  const main = '#32dfff', ink = '#03111c';
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = "bold 16px 'Geist Mono', ui-monospace, monospace";
+  function edge(x, y, u, v, color) {
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(u, v);
+    ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = 3.5; ctx.stroke();
+  }
+  function commit(x, y, r, color, merge) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = color; ctx.fill();
+    if (merge) {
+      ctx.beginPath(); ctx.arc(x, y, r - 3, 0, 2 * Math.PI);
+      ctx.fillStyle = ink; ctx.fill();
+    }
+  }
+  function ref(text, x, y, color) {
+    ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+  let prev, bx, by, branch, fade;
+  for (let j = Math.max(0, points.length - 121); j < points.length; j++) {
+    const p = points[j], phase = p.i % 20;
+    if (phase % 5 && p !== head) continue;
+    const a = points[Math.max(0, j - 5)], b = points[Math.min(j + 5, points.length - 1)];
+    const dx = b.x - a.x, dy = b.y - a.y, side = p.i % 40 < 20 ? 1 : -1;
+    const width = 7 * Math.min(phase, 20 - phase, 5, head.i - p.i);
+    const offset = side * width / Math.max(24, Math.hypot(dx, dy));
+    const x = p.x - dy * offset, y = p.y + dx * offset;
+    if (prev && fade) {
+      ctx.globalAlpha = fade;
+      edge(prev.x, prev.y, p.x, p.y, main);
+      if (width || bx !== prev.x || by !== prev.y) edge(bx, by, x, y, branch);
+      if (prev.i % 10) {
+        commit(bx, by, 6, branch, false);
+        if (prev.i % 20 === 5 && head.i - prev.i > 9) {
+          ctx.globalAlpha *= clamp((head.i - prev.i - 9) / 6);
+          const id = hash(prev.i + Math.round(prev.x + prev.y * scene.width));
+          ref(Math.floor(id * 0x1000000).toString(16).padStart(6, '0'),
+            bx + (bx - prev.x) * 1.2, by + (by - prev.y) * .76, branch);
+        }
+      } else commit(prev.x, prev.y, prev.i % 20 ? 6 : 8, main, prev.i % 20 === 0);
+    }
+    prev = p; bx = x; by = y;
+    branch = side > 0 ? '#ff55bd' : '#ffbd2d';
+    fade = clamp((1.5 - now + p.t) / 1.05) * clamp((120 - head.i + p.i) / 40);
+  }
+  ctx.globalAlpha = fade;
+  wash(ctx, head.x, head.y, 30, 30, main, .56);
+  commit(head.x, head.y, 12, main, true);
+  commit(head.x, head.y, 5, '#f0ffff', false);
+  ctx.font = "bold 20px 'Geist Mono', ui-monospace, monospace";
+  const x = Math.max(74, Math.min(scene.width - 74, head.x)), above = clamp((head.y - 42) / 18);
+  ctx.globalAlpha = fade * above;
+  if (above) ref('HEAD → main', x, head.y - 30, '#e0fbff');
+  ctx.globalAlpha = fade * (1 - above);
+  if (above < 1) ref('HEAD → main', x, head.y + 30, '#e0fbff');
+}
+
+function cellLife(ctx, points, now, scene) {
+  const head = points.at(-1);
+  if (now - head.t >= 1.5) return;
+  if (!cellLife.frames) {
+    const seeds = [
+      ['.#.', '..#', '###'],
+      ['.##', '##.', '.#.'],
+      ['.#..#', '#....', '#...#', '####.'],
+      ['.#.....', '...#...', '##..###']
+    ];
+    const w = 37, mid = 18;
+    cellLife.frames = seeds.map(seed => {
+      let live = new Uint8Array(w * w), prev = new Uint8Array(w * w);
+      for (let y = 0; y < seed.length; y++) {
+        const row = (mid + y - (seed.length >> 1)) * w + mid - (seed[y].length >> 1);
+        for (let x = 0; x < seed[y].length; x++) live[row + x] = seed[y][x] === '#';
+      }
+      return Array.from({ length: 15 }, () => {
+        const frame = [];
+        for (let y = 1; y < w - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const i = y * w + x;
+            if (live[i] || prev[i]) frame.push(x - mid, y - mid, live[i] ? (prev[i] ? 1 : 2) : 0);
+            const n = live[i-w-1] + live[i-w] + live[i-w+1] + live[i-1] + live[i+1]
+              + live[i+w-1] + live[i+w] + live[i+w+1];
+            prev[i] = n === 3 || (n === 2 && live[i]);
+          }
+        }
+        [live, prev] = [prev, live];
+        return frame;
+      });
+    });
+  }
+  for (let j = Math.max(0, points.length - 141); j < points.length; j++) {
+    const p = points[j], age = now - p.t;
+    if (age >= 1.5 || (p.i % 10 && p !== head)) continue;
+    const seed = Math.ceil(p.i / 10), tick = age * 10;
+    const frame = cellLife.frames[seed % 4][Math.floor(tick)];
+    const fade = clamp((1.5 - age) / .95) * clamp((140 - head.i + p.i) / 50);
+    const x = Math.max(20, Math.min(scene.width - 20, Math.round(p.x / 10) * 10));
+    const y = Math.max(20, Math.min(scene.height - 20, Math.round(p.y / 10) * 10));
+    const sx = hash(seed + 17) < .5 ? -10 : 10, sy = hash(seed + 48) < .5 ? -10 : 10;
+    ctx.globalAlpha = fade;
+    wash(ctx, x, y, 54, 54, '#ff631c', .38);
+    for (let k = 0; k < frame.length; k += 3) {
+      const u = x + frame[k] * sx, v = y + frame[k + 1] * sy, state = frame[k + 2];
+      ctx.globalAlpha = state ? fade : fade * (1 - tick % 1);
+      ctx.fillStyle = '#321009'; ctx.fillRect(u - 5, v - 5, 10, 10);
+      ctx.fillStyle = state === 2 ? '#fff2ae' : state ? '#ff9b23' : '#ff523c';
+      ctx.fillRect(u - 4, v - 4, 8, 8);
+      if (!state) {
+        ctx.fillStyle = '#321009'; ctx.fillRect(u - 2, v - 2, 4, 4);
+      }
+    }
+  }
+}
+
+const trainLinks = document.getElementById('train-links');
+const links = [...trainLinks.querySelectorAll('a')];
+for (const link of links) {
+  const label = link.textContent.trim();
+  if (!label) continue;
+  link.dataset.short ??= label[0];
+  if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', label);
+  if (label.length > 7) link.style.setProperty('--label-size', `${12/label.length}cqw`);
+}
+
+const project = document.getElementById('project');
+let projectPaint;
+
+function stamp(ctx, bits, x, y, size, light) {
+  ctx.globalAlpha = light;
+  ctx.drawImage(alphabet, (bits & 15)*tile, (bits >> 4)*tile, tile, tile, x, y, size, size);
+}
+
+function rippleTitle(ctx, title) {
+  const echo = paper(1152, 210);
+  const ink = echo.getContext('2d');
+  ink.fillStyle = '#a8fff0';
+  ink.font = 'bold 76px monospace';
+  const width = Math.min(820, ink.measureText(title).width);
+  ink.fillText(title, 150, 122, width);
+  const rand = random(612);
+  for (let i = 0; i < Math.ceil((width+96)*.55); i++) {
+    stamp(ink, Math.floor(rand()*512), 102+rand()*(width+96), 46+rand()*102, 16, rand()*.48);
+  }
+  return time => {
+    for (let y = 0; y < 300; y += 3) {
+      const t = y/300, phase = y*.18+time*1.7;
+      const slip = Math.sin(phase)*Math.cos(phase*.43)*t*79+Math.sin(y*3.7+time)*12;
+      ctx.globalAlpha = (.31+.68*hash(y))*(1-t)**1.15;
+      ctx.drawImage(echo, 0, 133-y*.34, 1152, 1, slip, 188+y, 1152, 2.6);
+    }
+  };
+}
+
+function renderProject(article) {
+  const layer = paper(1152, 528);
+  layer.setAttribute('aria-hidden', 'true');
+  project.prepend(layer);
+  const ctx = layer.getContext('2d');
+  const draw = rippleTitle(ctx, article.querySelector('h2').textContent);
+  let last = -Infinity;
+  projectPaint = {
+    layer,
+    update(now) {
+      if (now-last < 1000/24) return;
+      last = now;
+      ctx.clearRect(0, 0, layer.width, layer.height);
+      draw(now/1000);
+    }
+  };
+  if (reduced.matches) projectPaint.update(0);
+}
+
+const projectLinks = links.filter(link => link.hasAttribute('aria-controls'));
+let selectedProject = null;
+let cancelDecode;
+
+function scramble(article, duration, dissolve = false) {
+  // Overlay the noise so assistive technology always gets the final text.
+  const fields = [...article.querySelectorAll('.path, h2, p, small, a > span')].map(field => {
+    const text = field.textContent;
+    const noise = document.createElement('span');
+    noise.setAttribute('aria-hidden', 'true');
+    field.classList.add('decoding');
+    field.append(noise);
+    return { field, noise, text };
+  });
+  const start = performance.now();
+  let request, lastFrame = -1;
+  function finish() {
+    cancelAnimationFrame(request);
+    for (const { field, noise } of fields) {
+      noise.remove();
+      field.classList.remove('decoding');
+    }
+    cancelDecode = null;
+    if (dissolve) {
+      article.hidden = project.hidden = true;
+      project.inert = false;
+    }
+  }
+  function decode(now) {
+    const progress = (now-start)/duration;
+    if (progress >= 1) return finish();
+    const alphabet = '01;:+=/<>#%*_$ABCDEF';
+    const frame = Math.floor(Math.max(0, now-start)/30);
+    request = requestAnimationFrame(decode);
+    if (frame === lastFrame) return;
+    lastFrame = frame;
+    for (const { text, noise } of fields) {
+      noise.textContent = text.replace(/\S/g, (letter, i) => {
+        const order = .52*i/text.length + .48*hash(i+text.length);
+        if (progress > .1 + .9*order) return dissolve ? '\u00a0' : letter;
+        return alphabet[Math.floor(hash(frame*131+i+text.length)*alphabet.length)];
+      });
+    }
+  }
+  cancelDecode = finish;
+  decode(start);
+}
+
+function closeProject(animate = true) {
+  cancelDecode?.();
+  projectPaint?.layer.remove();
+  projectPaint = null;
+  if (!selectedProject) return;
+  const article = document.getElementById(selectedProject.getAttribute('aria-controls'));
+  setExpanded(selectedProject, false);
+  selectedProject = null;
+  if (animate && !reduced.matches) {
+    project.inert = true;
+    scramble(article, 125, true);
+  } else {
+    article.hidden = project.hidden = true;
+  }
+}
+
+function openProject(link, keyboard) {
+  const switching = !!selectedProject;
+  closeProject(false);
+  selectedProject = link;
+  setExpanded(link, true);
+  const article = document.getElementById(link.getAttribute('aria-controls'));
+  project.hidden = article.hidden = false;
+  renderProject(article);
+  if (!reduced.matches) scramble(article, switching ? 160 : 285);
+  if (keyboard) (article.querySelector('a') ?? article).focus();
+}
+
+// The previous carriage is still visible while its replacement enters.
+const previousCar = document.createElement('div');
+previousCar.setAttribute('aria-hidden', 'true');
+const echoes = links.map(link => {
+  const echo = link.cloneNode(true);
+  echo.removeAttribute('id');
+  echo.tabIndex = -1;
+  previousCar.append(echo);
+  return echo;
+});
+trainLinks.append(previousCar);
+
+function setExpanded(link, expanded) {
+  link.setAttribute('aria-expanded', expanded);
+  echoes[links.indexOf(link)].setAttribute('aria-expanded', expanded);
+}
+
+for (const link of projectLinks) {
+  setExpanded(link, false);
+  const echo = echoes[links.indexOf(link)];
+  function activate(event) {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (selectedProject === link) closeProject();
+    else openProject(link, event.detail === 0);
+  }
+  if (!link.hasAttribute('href')) {
+    link.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) link.click();
+      }
+    });
+  }
+  link.addEventListener('click', activate);
+  echo.addEventListener('click', activate);
+}
+document.addEventListener('click', event => {
+  if (selectedProject && !project.contains(event.target) && !trainLinks.contains(event.target)) closeProject();
+});
+
+// Invert the strip projection. Each window keeps its link until its left rim
+// reaches the far joint, where the next carriage enters from the right.
+const windows = windowCorners.filter(([x]) => x >= farJoint).map(([x, top, right, rise, y, end]) => ({
+  depth: 1/(x-350), rightDepth: 1/(right-350),
+  height: (455-(top+rise+y+end)/4)/((x+right)/2-550),
+  link: null
+}));
+
+const seats = Math.min(windows.length, links.length);
+const trailingLinks = new Array(windows.length);
+const fadeEnd = 350 + 1/(1/(farJoint-350) + 2*carLength/windows.length);
+
+function positionLink(link, win, left, right, opacity) {
+  const cx = (left+right)/2, cy = 455-win.height*(cx-550);
+  const u = 2*cx/WIDTH-1, v = 2*cy/HEIGHT-1;
+  const x = cx + u*(22-20*v*v), y = cy + v*(11-10*u*u);
+  const scale = (right-left)/170;
+  link.style.setProperty('--light', opacity);
+  link.style.setProperty('--window', `translate(${x*100/WIDTH}cqw, ${y*100/WIDTH}cqw) skewY(-3.5deg) scale(${scale})`);
+}
+function placeLinks(distance, moving = false) {
+  if (trainLinks.hidden || !seats) return;
+  const focused = trainLinks.querySelector(':focus-visible');
+  let best, inView = false;
+  for (let i = 0; i < windows.length; i++) {
+    const win = windows[i];
+    const turn = Math.floor(distance + (win.depth-nearDepth)/carLength);
+    const shift = (distance-turn)*carLength;
+    win.left = 350 + 1/(win.depth+shift);
+    win.right = 350 + 1/(win.rightDepth+shift);
+    const seat = i - (windows.length-seats);
+    win.next = seat < 0 ? null : links[(seat+turn*seats)%links.length];
+    const farLeft = 350 + 1/(win.depth+shift+carLength);
+    const index = (seat+(turn-1)*seats+links.length)%links.length;
+    const echo = moving && seat >= 0 && farLeft > fadeEnd ? echoes[index] : null;
+    if (trailingLinks[i] !== echo) {
+      trailingLinks[i]?.classList.remove('aboard');
+      trailingLinks[i] = echo;
+      echo?.classList.add('aboard');
+    }
+    if (echo) {
+      const farRight = 350 + 1/(win.rightDepth+shift+carLength);
+      positionLink(echo, win, farLeft, farRight, clamp((farLeft-fadeEnd)/24));
+    }
+    if (win.right < nearJoint && (!best || win.left > best.left)) best = win;
+    if (focused && win.next === focused && win.right < nearJoint) inView = true;
+  }
+  // Tab can reach a destination before its carriage has arrived.
+  if (focused && !inView) {
+    const entering = windows.find(win => win.next === focused);
+    if (entering) entering.next = best.next;
+    best.next = focused;
+  }
+  for (const win of windows) {
+    if (win.link !== win.next) win.link?.classList.remove('aboard');
+  }
+  for (const win of windows) {
+    const link = win.next;
+    if (win.link !== link) {
+      win.link = link;
+      link?.classList.add('aboard');
+    }
+    if (!link) continue;
+    positionLink(link, win, win.left, win.right, 1);
+  }
+}
+
+function movingScope(saved) {
+  // After projection the station canvas becomes the display. Keep the clean
+  // train frame offscreen so a torn row never feeds back into the next frame.
+  const { canvas, air } = drawSilver(drawBody);
+  const source = paper(WIDTH, HEIGHT);
+  const ctx = source.getContext('2d', { alpha: false, willReadFrequently: true });
+  const train = trainProjection();
+  const display = canvas.getContext('2d');
+  const terminal = terminalPainter(display, source);
+  const stroke = trackPointer(canvas);
+  drawScope(ctx, canvas, train, terminal);
+  const moveTrain = train.painter(ctx);
+  const mist = paper(WIDTH/4, 120);
+  const moveFog = fogPainter(mist, air);
+  let { elapsed = 0, distance = 0, speed = 1 } = saved ?? {};
+  moveTrain(distance);
+  terminal.paint(elapsed);
+  moveFog(elapsed);
+  let previous = null;
+  let request = null;
+
+  function tick(now) {
+    if (previous !== null) {
+      const dt = (now-previous)/1000;
+      elapsed += dt;
+      const slow = trainLinks.matches(':hover, :has(:focus-visible)');
+      const target = slow ? .05 : 1;
+      const tau = slow ? .105 : .24;
+      // Integrate the speed curve so braking stays smooth across frame rates.
+      const change = (speed-target)*Math.expm1(-dt/tau);
+      distance += (target*dt-change*tau)/8.6;
+      speed += change;
+      moveTrain(distance);
+      placeLinks(distance, true);
+      moveFog(elapsed);
+      terminal.paint(elapsed);
+      projectPaint?.update(now);
+      if (stroke.points.length || stroke.tip || stroke.release) {
+        paintTrail(display, stroke, performance.now()/1000, source, activeTrail);
+      }
+    }
+    previous = now;
+    request = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    if (stroke.points.length || stroke.tip || stroke.release) {
+      stroke.points.length = 0;
+      stroke.tip = stroke.release = null;
+      terminal.paint(elapsed);
+    }
+    if (request !== null) cancelAnimationFrame(request);
+    previous = request = null;
+    if (canvas.isConnected && !document.hidden) {
+      placeLinks(distance, true);
+      request = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener('visibilitychange', sync);
+  return { canvas, mist, sync, position: () => ({ elapsed, distance, speed }) };
+}
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let motion;
+const editions = [
+  { id: 'silver', title: 'Silver grain' },
+  { id: 'type', title: 'Typeset night', render: drawType },
+  { id: 'scope', title: 'Phosphor echo', render: drawScope },
+  { id: 'print', title: 'Two-ink proof', render: drawPrint }
+];
+
+const trailKeys = '1234567890-=';
+const trailModes = [
+  { title: 'X-ray film', scan: filmScan },
+  { title: 'Wireframe', scan: wireScan },
+  { title: 'Text mode', paint: textMode, inspect: true },
+  { title: 'Glyph rewrite', paint: glyphRewrite, inspect: true },
+  { title: 'Git graph', paint: gitGraph },
+  { title: 'Logic probe', paint: logicProbe, inspect: true },
+  { title: 'Visual block', paint: vimBlock },
+  { title: 'Hex dump', paint: hexDump, inspect: true },
+  { title: 'Edge trace', paint: edgeTrace, inspect: true },
+  { title: 'Bracket stack', paint: bracketStack },
+  { title: 'Cellular life', paint: cellLife },
+  { title: 'View source', paint: sourcePeek, inspect: true }
+];
+const defaultTrail = trailModes.find(mode => mode.paint === glyphRewrite);
+let activeTrail = defaultTrail;
+let preview;
+
+const art = document.getElementById('art');
+const sheet = document.getElementById('sheet');
+const gallery = document.getElementById('trails');
+const nav = sheet.querySelector('nav');
+const template = document.getElementById('study');
+const view = document.getElementById('view');
+
+function frame(edition) {
+  const silver = editions[0].canvas ??= drawSilver().canvas;
+  if (!edition.canvas) {
+    edition.canvas = paper(WIDTH, HEIGHT);
+    edition.render(edition.canvas.getContext('2d', { alpha: false }), silver);
+  }
+  return edition.canvas;
+}
+
+function studyLink(route, title, number) {
+  const link = template.content.firstElementChild.cloneNode(true);
+  link.href = '#' + route;
+  link.setAttribute('aria-keyshortcuts', trailKeys[number-1]);
+  link.querySelector('b').textContent = `[${String(number).padStart(2, '0')}]`;
+  link.querySelector('.label span').textContent = title;
+  return link;
+}
+
+function trailGallery() {
+  const grid = gallery.querySelector('nav');
+  const station = frame(editions[2]);
+  const studies = trailModes.map((mode, i) => {
+    const scene = paper(520, 320);
+    const plate = scene.getContext('2d', { alpha: false, willReadFrequently: true });
+    const w = WIDTH/4, scale = scene.width/w, h = scene.height/scale;
+    const left = i%4*w, top = (HEIGHT-3*h)/2 + Math.floor(i/4)*h;
+    sceneGeometry.set(scene, { left, top, scale, glyphs: sceneGeometry.get(station).glyphs });
+    plate.fillStyle = '#080b0b';
+    plate.fillRect(0, 0, scene.width, scene.height);
+    plate.globalAlpha = mode.inspect || mode.scan ? .64 : .4;
+    plate.drawImage(station, left, top, w, h, 0, 0, scene.width, scene.height);
+    const canvas = paper(scene.width, scene.height);
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const link = studyLink(`scope/${i+1}`, mode.title, i+1);
+    link.prepend(canvas);
+    grid.appendChild(link);
+    return { ctx, scene, stroke: trackPointer(canvas, mode), demo: newStroke(), mode };
+  });
+
+  function trace(stroke, t, i) {
+    if (trailModes[i].scan) {
+      // Pause at each end long enough to show the expansion and the fading old reading.
+      const phase = t*2/Math.PI + 8 + i*.24;
+      const u = clamp((phase%1)*2.5);
+      const f = (Math.floor(phase)%2 ? -1 : 1)*(2*u*u*(3-2*u)-1);
+      moveTip(stroke, 260+96*f, 154+32*f, t, trailModes[i]);
+    } else {
+      const angle = 2*t + i*2.4 + .8;
+      moveTip(stroke, 260 + 164*Math.sin(angle), 158 + 62*Math.sin(2*angle+i*.72), t, trailModes[i]);
+    }
+  }
+
+  function draw(now) {
+    studies.forEach(({ ctx, scene, stroke, demo, mode }, i) => {
+      ctx.drawImage(scene, 0, 0);
+      if (stroke.tip || stroke.release || stroke.points.length) {
+        paintTrail(ctx, stroke, now, scene, mode);
+      } else {
+        if (!demo.tip || now-demo.tip.t > 1.6) {
+          for (let n = 48; n > 0; n--) trace(demo, now-n/30, i);
+        }
+        trace(demo, now, i);
+        paintTrail(ctx, demo, now, scene, mode);
+      }
+    });
+  }
+
+  let request, last;
+  function tick(time) {
+    if (time-last >= 1000/30-1) {
+      draw(performance.now()/1000);
+      last = time;
+    }
+    request = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(request);
+    if (gallery.hidden || document.hidden) return;
+    for (const study of studies) {
+      study.stroke.points.length = 0;
+      study.stroke.tip = study.stroke.release = null;
+      study.demo = newStroke();
+    }
+    last = performance.now();
+    draw(reduced.matches ? 1.1 : last/1000);
+    if (!reduced.matches) request = requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', sync);
+  return sync;
+}
+
+function selectedTrailIndex() {
+  return trailModes.findIndex((_, i) => location.hash === `#scope/${i+1}`);
+}
+
+// Store the position on this history entry, not across tabs or fresh visits.
+project.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || link.protocol === 'mailto:' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  history.replaceState({
+    project: selectedProject.getAttribute('aria-controls'),
+    train: motion?.position()
+  }, '');
+});
+
+const resume = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state : null;
+
+function showStudy(event) {
+  const previous = selectedProject;
+  closeProject(false);
+  const id = location.hash.slice(1) || 'scope';
+  const selected = selectedTrailIndex();
+  activeTrail = trailModes[selected] ?? defaultTrail;
+  const returning = id === 'trails' && view.hasChildNodes();
+  art.hidden = id === 'compare' || id === 'trails';
+  sheet.hidden = id !== 'compare';
+  gallery.hidden = id !== 'trails';
+  if (art.hidden) view.replaceChildren();
+  if (!gallery.hidden) {
+    preview ??= trailGallery();
+    document.title = 'Pointer studies | Night Service';
+  } else if (!sheet.hidden) {
+    editions.forEach((edition, i) => {
+      if (!edition.link) {
+        edition.link = studyLink(edition.id, edition.title, i+1);
+        nav.appendChild(edition.link);
+      }
+      const canvas = frame(edition);
+      if (canvas.parentNode !== edition.link) edition.link.prepend(canvas);
+    });
+    document.title = 'Night Service | Four studies';
+  } else {
+    const edition = selected >= 0 ? editions[2] : editions.find(entry => entry.id === id) ?? editions[2];
+    trainLinks.hidden = edition.id !== 'scope' || activeTrail !== defaultTrail;
+    if (edition.id === 'scope' && !reduced.matches) {
+      motion ??= movingScope(event ? null : resume?.train);
+      view.replaceChildren(motion.canvas, motion.mist);
+    } else {
+      view.replaceChildren(frame(edition));
+      placeLinks(0);
+    }
+    document.title = `${selected >= 0 ? activeTrail.title : edition.title} | Night Service | Mostafa Sadraii`;
+  }
+  const restored = !event && resume && projectLinks.find(link => link.getAttribute('aria-controls') === resume.project);
+  if (restored) openProject(restored, false);
+  else if (previous && event?.type === 'change') openProject(previous, false);
+  motion?.sync();
+  preview?.();
+  if (returning) gallery.querySelector(`a[href="#scope/${trailModes.indexOf(activeTrail)+1}"]`).focus();
+  else window.scrollTo(0, 0);
+}
+
+trainLinks.addEventListener('focusin', () => { if (reduced.matches) placeLinks(0); });
+trainLinks.addEventListener('focusout', () => { if (reduced.matches) placeLinks(0); });
+reduced.addEventListener('change', showStudy);
+window.addEventListener('hashchange', showStudy);
+window.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat) return;
+  if (selectedProject && event.key === 'Escape') {
+    selectedProject.focus({ preventScroll: true });
+    closeProject();
+    return;
+  }
+  if (selectedProject && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const next = (projectLinks.indexOf(selectedProject) + step + projectLinks.length) % projectLinks.length;
+    openProject(projectLinks[next], true);
+    return;
+  }
+  // A second key can arrive before the previous hashchange has rendered.
+  const selected = selectedTrailIndex();
+  const browsing = location.hash === '#trails' || selected >= 0;
+  if (event.key === 't') location.hash = location.hash === '#trails' ? 'scope' : 'trails';
+  else if (event.key === 'Escape') location.hash = selected >= 0 ? 'trails' : 'compare';
+  else if (browsing && trailKeys.includes(event.key)) location.hash = `scope/${trailKeys.indexOf(event.key)+1}`;
+  else if ((selected >= 0 || !location.hash || location.hash === '#scope') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    event.preventDefault();
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const current = selected >= 0 ? selected : trailModes.indexOf(defaultTrail);
+    const next = (current + step + trailModes.length) % trailModes.length;
+    location.replace(`#scope/${next+1}`);
+  } else if (event.key === '0') location.hash = 'compare';
+  else if (/^[1-4]$/.test(event.key)) location.hash = editions[Number(event.key)-1].id;
+});
+showStudy();
+</script>
+</body>
 </html>
