@@ -31,11 +31,12 @@
     #train-links a:not(.aboard) { opacity: 0; }
     #train-links a::after { content: ''; position: absolute; inset: -1cqw; }
     #train-links svg { width: 3cqw; filter: drop-shadow(0 0 .15cqw #74ffc8); }
-    #train-links a:is(:hover, :focus-visible, [aria-expanded="true"]) { color: #eeffa1; }
+    #train-links a:is(:focus-visible, [aria-expanded="true"]) { color: #eeffa1; }
+    #train-links.mouse a:hover { color: #eeffa1; }
     #train-links a:active { color: white; }
     @container (width < 800px) {
       #train-links a[data-short] { font-size: 0; }
-      #train-links a[data-short]::before { content: attr(data-short); font-size: 3.6cqw; }
+      #train-links a[data-short]::before { content: attr(data-short); font-size: var(--short-size, 3.2cqw); }
       #train-links svg { width: 4.8cqw; }
       #train-links a::after {
         inset: 50% auto auto 50%; translate: -50% -50%;
@@ -97,6 +98,7 @@
       #project { font-size: min(3.6vw, 16px); top: calc(100% + 16px); width: 88%; }
       #project::before { display: none; }
       #project a { min-height: 32px; }
+      #project p + small { margin-top: 12px; }
       #project #about footer { display: grid; grid-template-columns: max-content max-content; }
     }
     @media (prefers-reduced-motion: reduce) and (max-width: 809px) {
@@ -178,13 +180,13 @@
 <main id="art" aria-keyshortcuts="Escape 0">
   <div id="view" role="img" aria-label="Bracket windows follow a curved platform through the mist. A signal reflects in the rain."></div>
   <nav id="train-links" aria-label="Portfolio" hidden>
-    <a href="https://sadraii.com/Mostafa_Sadraii_Resume.pdf" aria-controls="about" data-short="@">About</a>
-    <a href="https://github.com/sadraii/should-i" aria-controls="should-i" data-short="?">Should I?</a>
-    <a href="https://github.com/sadraii/multidex" aria-controls="multidex">Multidex</a>
-    <a href="https://github.com/sadraii/landgrab" aria-controls="landgrab">LandGrab</a>
-    <a role="button" tabindex="0" aria-controls="chat" aria-label="Multi-User Chat" data-short="&gt;_">Chat</a>
-    <a href="https://sadraii.com/images/light_tracker.jpg" aria-controls="light-tracker" aria-label="Light Tracker">Solar</a>
-    <a href="https://github.com/sadraii/prompt-recall" aria-controls="recall" aria-label="Prompt Recall">Recall</a>
+    <a href="https://sadraii.com/Mostafa_Sadraii_Resume.pdf" aria-controls="about" data-short="Me">About</a>
+    <a href="https://github.com/sadraii/should-i" aria-controls="should-i" data-short="SI">Should I?</a>
+    <a href="https://github.com/sadraii/multidex" aria-controls="multidex" data-short="Dex">Multidex</a>
+    <a href="https://github.com/sadraii/landgrab" aria-controls="landgrab" data-short="LG">LandGrab</a>
+    <a role="button" tabindex="0" aria-controls="chat" aria-label="Multi-User Chat">Chat</a>
+    <a href="https://sadraii.com/images/light_tracker.jpg" aria-controls="light-tracker" aria-label="Light Tracker" data-short="Sun">Solar</a>
+    <a href="https://github.com/sadraii/prompt-recall" aria-controls="recall" aria-label="Prompt Recall" data-short="PR">Recall</a>
   </nav>
   <section id="project" aria-label="Project details" hidden>
     <article id="about" hidden>
@@ -2395,11 +2397,15 @@ function cellLife(ctx, points, now, scene) {
 }
 
 const trainLinks = document.getElementById('train-links');
+trainLinks.addEventListener('pointerover', event => {
+  trainLinks.classList.toggle('mouse', event.pointerType === 'mouse');
+});
 const links = [...trainLinks.querySelectorAll('a')];
 for (const link of links) {
   const label = link.textContent.trim();
   if (!label) continue;
-  link.dataset.short ??= label[0];
+  const short = link.dataset.short ??= label.slice(0, 4);
+  if (short.length > 3) link.style.setProperty('--short-size', `${10/short.length}cqw`);
   if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', label);
   if (label.length > 7) link.style.setProperty('--label-size', `${12/label.length}cqw`);
 }
@@ -2611,7 +2617,7 @@ function movingScope(saved) {
     if (previous !== null) {
       const dt = (now-previous)/1000;
       elapsed += dt;
-      const slow = trainLinks.matches(':hover, :has(:focus-visible)');
+      const slow = trainLinks.matches('.mouse:hover, :has(:focus-visible)');
       const target = slow ? .05 : 1;
       const tau = slow ? .105 : .24;
       // Integrate the speed curve so braking stays smooth across frame rates.
